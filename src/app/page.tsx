@@ -16,13 +16,12 @@ const help = [
   ["Guidance", "Support to turn potential into a plan and a next step."],
 ];
 
-// Design shows three initiative cards: the first filled, the rest outlined.
-// [Open] Only the Opportunity Desk is confirmed; the other two are placeholders from the design.
-const initiativeCards: { name: string; line: string; href?: string }[] = [
-  ...initiatives.map((i) => ({ name: i.name, line: "Scholarships, fellowships and internships, shared first on WhatsApp.", href: `/initiatives/${i.slug}` })),
-  { name: "[Initiative name]", line: "[One line on what this initiative does.]" },
-  { name: "[Initiative name]", line: "[One line on what this initiative does.]" },
-].slice(0, 3);
+// Only confirmed initiatives are listed (currently the Opportunity Desk).
+const initiativeCards: { name: string; line: string; href: string }[] = initiatives.map((i) => ({
+  name: i.name,
+  line: "Scholarships, fellowships and internships, shared first on WhatsApp.",
+  href: `/initiatives/${i.slug}`,
+}));
 
 const articles = [
   ...news.map((p) => ({ href: `/news/${p.slug}`, title: p.title, meta: formatDate(p.date) })),
@@ -32,41 +31,27 @@ const articles = [
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section>
-        <Wrap className="flex flex-col items-center gap-6 pb-12 pt-8 md:gap-10 md:pb-[72px] md:pt-14">
-          <h1 className="m-0 text-center font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[56px] md:leading-[1.08]">
+      {/* Hero: centred text block */}
+      <section className="box-border flex min-h-[calc(100svh-64px)] items-center justify-center overflow-hidden px-6 py-20 xl:min-h-[calc(100svh-72px)]">
+        <div className="flex w-full flex-col items-center text-center">
+          <h1 className="m-0 max-w-[900px] font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.025em] md:text-[56px]">
             <span className="block"><span className="hl">Accelerating Potential.</span></span>
             <span className="block">Expanding Access.</span>
             <span className="block">Enabling Impact.</span>
           </h1>
-
-          <div className="relative w-full">
-            <PhotoSlot
-              label="Photo: young Africans learning"
-              className="aspect-[4/3] w-full items-end justify-center p-5 md:aspect-auto md:h-[380px] md:p-7"
-            />
-            <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white px-[14px] py-3 shadow-[0_8px_24px_rgba(0,0,0,.14)] md:inset-x-auto md:bottom-7 md:left-7 md:max-w-[280px] md:px-5 md:py-4">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gold-ink md:text-xs">Opportunity Desk</div>
-              <div className="mt-1 text-[13px] leading-[1.45] md:text-sm">Scholarships, fellowships and internships, shared first on WhatsApp.</div>
-            </div>
+          <p style={{ "--d": "0.15s" } as React.CSSProperties} className="hero-rise m-0 mt-7 max-w-[560px] text-[17px] leading-[1.6] text-grey md:text-lg">
+            Creating pathways for individuals and communities to access opportunities, develop their potential and contribute meaningfully to society.
+          </p>
+          <div style={{ "--d": "0.3s" } as React.CSSProperties} className="hero-rise mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+            <WhatsAppCta location="home-hero" variant="solid" arrow className="!px-7" />
+            <Link href="/initiatives" className="box-border flex h-[52px] items-center justify-center rounded-full border border-ink px-7 text-[15px] font-semibold">
+              Explore our initiatives
+            </Link>
           </div>
-
-          <div className="flex w-full flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-12 lg:border-t lg:border-hair lg:pt-8">
-            <p className="m-0 text-[17px] leading-[1.6] text-grey lg:text-lg">
-              Creating pathways for individuals and communities to access opportunities, develop their potential and contribute meaningfully to society.
-            </p>
-            <p className="order-3 m-0 border-t border-hair pt-6 font-display text-[17px] leading-[1.5] lg:order-none lg:border-t-0 lg:pt-0">
-              Potential should not be limited by a lack of access, information, exposure or guidance.
-            </p>
-            <div className="order-2 flex flex-col gap-3 lg:order-none">
-              <WhatsAppCta location="home-hero" variant="solid" arrow />
-              <Link href="/initiatives" className="flex h-[52px] items-center justify-center rounded-full border border-ink px-6 text-[15px] font-semibold">
-                Explore our initiatives
-              </Link>
-            </div>
-          </div>
-        </Wrap>
+          <p style={{ "--d": "0.45s" } as React.CSSProperties} className="hero-rise m-0 mt-8 max-w-[520px] font-display text-[15px] leading-[1.5]">
+            Potential should not be limited by a lack of access, information, exposure or guidance.
+          </p>
+        </div>
       </section>
 
       {/* About */}
@@ -104,7 +89,7 @@ export default function Home() {
       <section>
         <Wrap className="flex flex-col gap-6 py-12 md:gap-12 md:py-24">
           <h2 className={h2}>Our initiatives</h2>
-          <div className="grid gap-6 md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:gap-5">
+          <div className="grid gap-6 md:grid-cols-3 md:gap-5">
             {initiativeCards.map((c, i) => {
               const cls = `box-border flex min-h-[200px] flex-col justify-between gap-6 rounded-xl p-6 md:min-h-[280px] md:gap-0 md:p-8 ${
                 i === 0 ? "bg-ink text-white" : "border border-ink"
@@ -115,7 +100,7 @@ export default function Home() {
                   <span className={`text-[15px] leading-[1.55] md:text-base ${i === 0 ? "text-warm" : "text-grey"}`}>{c.line} →</span>
                 </>
               );
-              return c.href ? <Link key={i} href={c.href} className={cls}>{body}</Link> : <div key={i} className={cls}>{body}</div>;
+              return <Link key={c.href} href={c.href} className={cls}>{body}</Link>;
             })}
           </div>
         </Wrap>
