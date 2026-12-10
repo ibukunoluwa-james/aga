@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* AGA design system (stitch_african_genius_accelerator_homepage/african_genius_accelerator_design_system.md) */
+@theme inline {
+  --color-primary: #14213d;
+  --color-primary-soft: #edf0ff;
+  --color-primary-muted: #3a4664;
+  --color-accent-gold: #f2a900;
+  --color-accent-gold-hover: #e39e00;
+  --color-accent-gold-soft: #ffeeda;
+  --color-terracotta: #c8553d;
+  --color-terracotta-soft: #ffede9;
+  --color-terracotta-dark: #842411;
+  --color-teal: #1f8a8a;
+  --color-teal-dark: #006a6a;
+  --color-teal-soft: #e6f7f7;
+  --color-teal-ink: #003737;
+  --color-background: #fbf8f3;
+  --color-surface: #ffffff;
+  --color-surface-warm: #f3f0eb;
+  --color-on-surface-muted: #45464d;
+  --color-outline: #e5e2dd;
+  --color-outline-strong: #c8c6c2;
+  /* legacy names used by inner pages */
+  --color-indigo: #14213d;
+  --color-indigo-soft: #26365c;
+  --color-gold: #f2a900;
+  --color-gold-soft: #ffeeda;
+  --color-paper: #fbf8f3;
+  --color-ink: #14213d;
+  --color-muted: #45464d;
+  --color-line: #e5e2dd;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0 8px 24px rgba(20, 33, 61, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--color-indigo);
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Long-form text (articles, legal pages) */
+.prose-aga p,
+.prose-aga ul,
+.prose-aga ol {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+}
+.prose-aga ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-aga ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-aga h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 2rem 0 0.75rem;
+}
+.prose-aga a {
+  color: var(--color-indigo);
+  text-decoration: underline;
+}
