@@ -14,9 +14,9 @@ export default function Initiatives() {
       <Section>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {initiatives.map((i) => (
-            <Card key={i.slug} href={`/initiatives/${i.slug}`} bar={i.accent.bar}>
-              <h2 className={`text-xl font-bold ${i.accent.text}`}>{i.name}</h2>
-              <p className="mt-2 text-muted">{i.summary}</p>
+            <Card key={i.slug} href={`/initiatives/${i.slug}`}>
+              <h2 className={`text-xl font-semibold`}>{i.name}</h2>
+              <p className="mt-2 text-grey">{i.summary}</p>
             </Card>
           ))}
         </div>

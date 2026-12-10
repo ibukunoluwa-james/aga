@@ -2,8 +2,6 @@ export type Initiative = {
   slug: string;
   name: string;
   summary: string;
-  /** Tailwind classes for the initiative's own accent (AGA indigo/gold stays dominant). */
-  accent: { bar: string; text: string };
   purpose: string;
   activities: string[];
   impact: string;
@@ -21,7 +19,6 @@ export const initiatives: Initiative[] = [
     name: "Opportunity Desk",
     summary:
       "Identifies opportunities, connects people to them, and gives guidance for accessing academic, professional and personal development opportunities.",
-    accent: { bar: "bg-teal", text: "text-teal" },
     purpose:
       "Potential should not be limited by a lack of access, information, exposure or guidance. The Opportunity Desk makes opportunities more visible, accessible and actionable.",
     activities: [

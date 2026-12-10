@@ -11,10 +11,10 @@ export default function Resources() {
       <Section>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {resources.map((r) => (
-            <Card key={r.slug} href={`/resources/${r.slug}`} bar="bg-teal">
-              <p className="text-sm text-muted">{r.category}</p>
-              <h2 className="mt-1 text-lg font-bold">{r.title}</h2>
-              <p className="mt-2 text-muted">{r.summary}</p>
+            <Card key={r.slug} href={`/resources/${r.slug}`}>
+              <p className="text-sm text-grey">{r.category}</p>
+              <h2 className="mt-1 text-lg font-semibold">{r.title}</h2>
+              <p className="mt-2 text-grey">{r.summary}</p>
             </Card>
           ))}
         </div>

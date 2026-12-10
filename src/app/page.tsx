@@ -1,243 +1,187 @@
 import Link from "next/link";
-import {
-  ArrowRight, BookOpen, Compass, GraduationCap, Handshake, Megaphone,
-  Navigation, Rocket, TrendingUp, Users, Zap, Clock, type LucideIcon,
-} from "lucide-react";
+import { site } from "@/config/site";
+import { initiatives } from "@/content/initiatives";
 import { news } from "@/content/posts";
 import { resources } from "@/content/resources";
-import { formatDate, PhotoPlaceholder } from "@/components/ui";
+import { formatDate, PhotoSlot, Wrap } from "@/components/ui";
 import WhatsAppCta from "@/components/WhatsAppCta";
-import { NewsletterForm } from "@/components/Forms";
-import { site } from "@/config/site";
+import QrCode from "@/components/QrCode";
 
-const wrap = "mx-auto max-w-7xl px-5 lg:px-8";
-const h2 = "font-display text-[26px] font-bold leading-[34px] tracking-tight text-primary lg:text-4xl lg:leading-[44px]";
-const lead = "text-base text-on-surface-muted lg:text-lg lg:leading-7";
-const ring = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
+const h2 = "m-0 font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[40px]";
 
-const pillars: { title: string; text: string; icon: LucideIcon; tone: string }[] = [
-  { title: "Information and awareness", text: "Verified scholarships, fellowships, and roles delivered clearly and on time.", icon: Megaphone, tone: "bg-accent-gold-soft text-primary" },
-  { title: "Access and exposure", text: "Opening doors to global programs, internships, and research pathways.", icon: Compass, tone: "bg-teal-soft text-teal-ink" },
-  { title: "Guidance and preparation", text: "Actionable tips to strengthen applications, essays, and interviews.", icon: Navigation, tone: "bg-terracotta-soft text-terracotta-dark" },
-  { title: "Capacity development", text: "Skill-building workshops and training for long-term career readiness.", icon: GraduationCap, tone: "bg-primary-soft text-primary" },
-  { title: "Networking and connection", text: "Connecting peers, mentors, and institutions across the continent.", icon: Users, tone: "bg-teal-soft text-teal-ink" },
-  { title: "Empowerment", text: "Equipping young changemakers to lead impact in their communities.", icon: Rocket, tone: "bg-accent-gold-soft text-primary" },
+const help = [
+  ["Access", "Opening doors to opportunities that are hard to find or reach."],
+  ["Information", "Clear, trusted guidance on what exists and how to apply."],
+  ["Exposure", "Connecting young people to networks, mentors and ideas."],
+  ["Guidance", "Support to turn potential into a plan and a next step."],
 ];
 
-const stats: { label: string; icon: LucideIcon; tone: string }[] = [
-  { label: "Opportunities shared", icon: BookOpen, tone: "text-accent-gold" },
-  { label: "Young people reached", icon: Users, tone: "text-teal" },
-  { label: "Partner institutions", icon: Handshake, tone: "text-terracotta" },
-];
+// Design shows three initiative cards: the first filled, the rest outlined.
+// [Open] Only the Opportunity Desk is confirmed; the other two are placeholders from the design.
+const initiativeCards: { name: string; line: string; href?: string }[] = [
+  ...initiatives.map((i) => ({ name: i.name, line: "Scholarships, fellowships and internships, shared first on WhatsApp.", href: `/initiatives/${i.slug}` })),
+  { name: "[Initiative name]", line: "[One line on what this initiative does.]" },
+  { name: "[Initiative name]", line: "[One line on what this initiative does.]" },
+].slice(0, 3);
 
-// Latest items for the news strip: real content from /content, newest news first, then guides.
-const cards = [
-  ...news.map((p) => ({ href: `/news/${p.slug}`, tag: p.category, tagTone: "bg-teal-soft text-teal-ink", date: formatDate(p.date), title: p.title })),
-  ...resources.map((r) => ({ href: `/resources/${r.slug}`, tag: "Resource guide", tagTone: "bg-terracotta-soft text-terracotta-dark", date: "", title: r.title })),
+const articles = [
+  ...news.map((p) => ({ href: `/news/${p.slug}`, title: p.title, meta: formatDate(p.date) })),
+  ...resources.map((r) => ({ href: `/resources/${r.slug}`, title: r.title, meta: "Guide" })),
 ].slice(0, 3);
 
 export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-background py-12 lg:py-[72px]">
-        <svg aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-72 w-72 opacity-20 lg:h-[420px] lg:w-[520px] lg:opacity-25" viewBox="0 0 520 420" fill="none">
-          <path d="M20 380 Q180 280 300 180 T500 20" stroke="#F2A900" strokeWidth="2.5" strokeDasharray="8 8" />
-          <path d="M80 400 Q230 310 350 210 T520 60" stroke="#1F8A8A" strokeWidth="2" />
-          <path d="M140 410 Q280 330 400 240 T520 110" stroke="#C8553D" strokeWidth="1.5" />
-        </svg>
-        <div className={`${wrap} relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12`}>
-          <div className="flex flex-col gap-6 lg:col-span-7">
-            <div className="flex flex-col gap-4">
-              <h1 className="font-display text-[32px] font-bold leading-10 tracking-tight text-primary text-balance lg:text-5xl lg:leading-[56px]">
-                Accelerating Potential. Expanding Access. Enabling Impact.
-              </h1>
-              <p className={`${lead} max-w-prose text-pretty`}>
-                Creating pathways for individuals and communities to access opportunities, develop their potential and contribute meaningfully to society.
-              </p>
+      <section>
+        <Wrap className="flex flex-col items-center gap-6 pb-12 pt-8 md:gap-10 md:pb-[72px] md:pt-14">
+          <h1 className="m-0 text-center font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[56px] md:leading-[1.08]">
+            <span className="block"><span className="hl">Accelerating Potential.</span></span>
+            <span className="block">Expanding Access.</span>
+            <span className="block">Enabling Impact.</span>
+          </h1>
+
+          <div className="relative w-full">
+            <PhotoSlot
+              label="Photo: young Africans learning"
+              className="aspect-[4/3] w-full items-end justify-center p-5 md:aspect-auto md:h-[380px] md:p-7"
+            />
+            <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white px-[14px] py-3 shadow-[0_8px_24px_rgba(0,0,0,.14)] md:inset-x-auto md:bottom-7 md:left-7 md:max-w-[280px] md:px-5 md:py-4">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gold-ink md:text-xs">Opportunity Desk</div>
+              <div className="mt-1 text-[13px] leading-[1.45] md:text-sm">Scholarships, fellowships and internships, shared first on WhatsApp.</div>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <WhatsAppCta location="home-hero" label="Join the Opportunity Desk on WhatsApp" className="px-6" />
-              <Link href="/initiatives" className={`inline-flex min-h-12 items-center justify-center rounded-md border-2 border-primary bg-surface px-6 py-3 text-[15px] font-semibold text-primary transition-colors duration-150 hover:bg-primary-soft ${ring}`}>
+          </div>
+
+          <div className="flex w-full flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-12 lg:border-t lg:border-hair lg:pt-8">
+            <p className="m-0 text-[17px] leading-[1.6] text-grey lg:text-lg">
+              Creating pathways for individuals and communities to access opportunities, develop their potential and contribute meaningfully to society.
+            </p>
+            <p className="order-3 m-0 border-t border-hair pt-6 font-display text-[17px] leading-[1.5] lg:order-none lg:border-t-0 lg:pt-0">
+              Potential should not be limited by a lack of access, information, exposure or guidance.
+            </p>
+            <div className="order-2 flex flex-col gap-3 lg:order-none">
+              <WhatsAppCta location="home-hero" variant="solid" arrow />
+              <Link href="/initiatives" className="flex h-[52px] items-center justify-center rounded-full border border-ink px-6 text-[15px] font-semibold">
                 Explore our initiatives
               </Link>
             </div>
           </div>
-          <div className="flex flex-col gap-3 lg:col-span-5">
-            <div className="overflow-hidden rounded-lg border border-outline bg-surface shadow-sm">
-              <PhotoPlaceholder label="Young African students and professionals collaborating around laptops in a sunlit workspace" className="h-64 w-full lg:h-96" />
-            </div>
-            <div className="flex items-center gap-2 lg:justify-end" aria-hidden="true">
-              <span className="h-1.5 w-8 rounded-full bg-terracotta lg:w-10" />
-              <span className="h-1.5 w-12 rounded-full bg-accent-gold lg:w-16" />
-              <span className="h-1.5 w-16 rounded-full bg-teal lg:w-24" />
-            </div>
-          </div>
-        </div>
+        </Wrap>
       </section>
 
-      {/* Mission strip */}
-      <section className="border-y border-outline bg-surface py-8 lg:py-12">
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 lg:items-center lg:px-8 lg:text-center">
-          <div className="flex items-center gap-2 text-terracotta-dark lg:inline-flex">
-            <TrendingUp size={20} aria-hidden="true" />
-            <span className="text-xs font-semibold uppercase tracking-wider">Our mission</span>
-          </div>
-          <p className="font-display text-xl font-semibold leading-7 text-primary text-pretty lg:text-2xl lg:leading-8 lg:text-balance">
-            Potential should not be limited by a lack of access, information, exposure or guidance.
-          </p>
-        </div>
-      </section>
-
-      {/* Ascending path divider */}
-      <div className={`${wrap} bg-background pt-6 lg:pt-10`} aria-hidden="true">
-        <svg className="h-6 w-full" viewBox="0 0 1200 24" fill="none" preserveAspectRatio="none">
-          <path d="M0 22 L380 15 L760 8 L1200 2" stroke="#E5E2DD" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        </svg>
-      </div>
-
-      {/* How we help */}
-      <section className="py-12 lg:py-[72px]">
-        <div className={`${wrap} flex flex-col gap-8 lg:gap-10`}>
-          <div className="flex max-w-2xl flex-col gap-2">
-            <h2 className={h2}>How we help</h2>
-            <p className={lead}>Six practical pillars connecting young talent across Africa to real-world growth.</p>
-          </div>
-          <ul className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {pillars.map(({ title, text, icon: Icon, tone }) => (
-              <li key={title} className="flex h-full flex-col gap-4 rounded-md border border-outline bg-surface p-6 shadow-sm">
-                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-md ${tone}`}>
-                  <Icon size={24} aria-hidden="true" />
-                </span>
-                <div className="flex flex-col gap-1.5">
-                  <h3 className="font-display text-lg font-semibold text-primary">{title}</h3>
-                  <p className="text-on-surface-muted">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Featured initiatives */}
-      <section className="border-y border-outline bg-surface-warm py-12 lg:py-[72px]">
-        <div className={`${wrap} flex flex-col gap-8 lg:gap-10`}>
-          <div className="flex max-w-2xl flex-col gap-2">
-            <h2 className={h2}>Featured initiatives</h2>
-            <p className={lead}>Focused programs built to turn ambition into tangible opportunity.</p>
-          </div>
-          <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-            <article className="flex flex-col justify-between gap-8 rounded-lg border-2 border-teal bg-surface p-6 shadow-sm lg:col-span-7 lg:p-8">
-              <div className="flex flex-col gap-4">
-                <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-teal-soft px-3 py-1 text-xs font-semibold text-teal-ink">
-                  <Zap size={14} aria-hidden="true" />
-                  Opportunity Desk
-                </span>
-                <h3 className="font-display text-2xl font-semibold text-primary">The Opportunity Desk</h3>
-                <p className="max-w-prose text-on-surface-muted lg:text-lg lg:leading-7">
-                  Scholarships, fellowships, internships, volunteering, research and training opportunities, shared with you first on WhatsApp.
-                </p>
-              </div>
-              <Link href="/opportunity-desk" className={`inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-md bg-teal-dark px-6 py-3 text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-teal-ink ${ring}`}>
-                Join the channel <ArrowRight size={20} aria-hidden="true" />
-              </Link>
-            </article>
-            <article className="flex flex-col justify-center gap-4 rounded-lg border border-dashed border-outline-strong bg-background p-6 lg:col-span-5 lg:p-8">
-              <span className="flex h-12 w-12 items-center justify-center rounded-md bg-surface-warm text-on-surface-muted">
-                <Clock size={24} aria-hidden="true" />
-              </span>
-              <h3 className="font-display text-xl font-semibold text-primary">More initiatives coming soon</h3>
-              <p className="text-on-surface-muted">
-                We are building new mentorship, fellowship readiness, and community learning programs under AGA.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* What we want to achieve (impact figures are placeholders until real numbers exist) */}
-      <section className="py-12 lg:py-[72px]">
-        <div className={`${wrap} flex flex-col gap-8 lg:gap-10`}>
-          <div className="flex max-w-2xl flex-col gap-2">
-            <h2 className={h2}>What we want to achieve</h2>
-            <p className={lead}>Measuring our reach as we grow. Impact figures and community stories will be updated here.</p>
-          </div>
-          <ul className="grid gap-4 lg:grid-cols-3 lg:gap-6">
-            {stats.map(({ label, icon: Icon, tone }) => (
-              <li key={label} className="flex items-center justify-between gap-4 rounded-md border border-outline bg-surface p-6 shadow-sm">
-                <div className="flex flex-col gap-1">
-                  <span className="font-display text-[32px] font-bold leading-10 tabular-nums text-primary lg:text-5xl lg:leading-[56px]" aria-label="Figure to be announced">000</span>
-                  <span className="text-on-surface-muted">{label} <span className="text-sm">(placeholder)</span></span>
-                </div>
-                <Icon size={36} aria-hidden="true" className={tone} />
-              </li>
-            ))}
-          </ul>
-          <figure className="flex flex-col gap-3 rounded-lg border border-outline bg-surface-warm p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:p-8">
-            <div className="flex max-w-3xl flex-col gap-2">
-              <figcaption className="text-xs font-semibold text-terracotta-dark">Community story placeholder</figcaption>
-              <blockquote className="font-display text-lg font-semibold text-primary lg:text-xl">
-                “Stories from scholars, fellows, and early-career professionals across Africa will be featured here as our community grows.”
-              </blockquote>
-            </div>
-            <span className="shrink-0 text-sm font-semibold text-on-surface-muted">— Future AGA Fellow</span>
-          </figure>
-        </div>
-      </section>
-
-      {/* Latest news and resources */}
-      <section className="border-t border-outline bg-surface py-12 lg:py-[72px]">
-        <div className={`${wrap} flex flex-col gap-8 lg:gap-10`}>
-          <div className="flex max-w-2xl flex-col gap-2">
-            <h2 className={h2}>Latest news and resources</h2>
-            <p className={lead}>Guides, announcements, and insights to help you prepare for your next step.</p>
-          </div>
-          <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {cards.map((c) => (
-              <Link key={c.href} href={c.href} className={`group flex h-full flex-col overflow-hidden rounded-lg border border-outline bg-surface shadow-sm transition-shadow duration-150 hover:shadow-[var(--shadow-card)] ${ring}`}>
-                <PhotoPlaceholder label="" className="h-44 w-full lg:h-52" />
-                <div className="flex flex-1 flex-col gap-3 p-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${c.tagTone}`}>{c.tag}</span>
-                    {c.date && <span className="text-xs font-semibold text-on-surface-muted">{c.date}</span>}
-                  </div>
-                  <h3 className="font-display text-xl font-semibold leading-7 text-primary group-hover:underline">{c.title}</h3>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Partnership band */}
-      <section className="relative overflow-hidden bg-primary py-12 text-white lg:py-[72px]">
-        <svg aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-72 w-72 opacity-15" viewBox="0 0 240 240" fill="none">
-          <path d="M20 220 L100 140 L160 160 L225 40" stroke="#F2A900" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-        <div className={`${wrap} relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8`}>
-          <div className="flex max-w-2xl flex-col gap-3">
-            <h2 className="font-display text-[26px] font-bold leading-[34px] tracking-tight text-white lg:text-4xl lg:leading-[44px]">Partner with us</h2>
-            <p className="text-primary-soft lg:text-lg lg:leading-7">
-              Collaborate with AGA to expand scholarships, mentorship, and career pathways for young Africans.
+      {/* About */}
+      <section className="border-t border-hair">
+        <Wrap className="grid gap-5 py-12 md:py-24 lg:grid-cols-3 lg:gap-12">
+          <h2 className="m-0 font-display text-sm font-semibold uppercase tracking-[0.08em] text-grey md:text-[15px]">About AGA</h2>
+          <div className="flex flex-col gap-5 md:gap-7 lg:col-span-2">
+            <p className="m-0 font-display text-[22px] font-medium leading-[1.3] tracking-[-0.02em] md:text-[34px] md:leading-[1.25]">
+              African Genius Accelerator is a pan-African organisation helping young people discover and reach educational, professional and personal development opportunities.
             </p>
+            <Link href="/about" className="self-start border-b border-ink pb-0.5 text-[15px] font-semibold">Read our story →</Link>
           </div>
-          <Link href="/partnerships" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-md bg-accent-gold px-8 py-3 text-[15px] font-semibold text-primary transition-colors duration-150 hover:bg-accent-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary">
-            Get in touch <ArrowRight size={20} aria-hidden="true" />
-          </Link>
-        </div>
+        </Wrap>
       </section>
 
-      {/* Newsletter */}
-      <section id="newsletter" className="border-b border-outline py-12 lg:py-[72px]">
-        <div className="mx-auto max-w-5xl px-5 lg:px-8">
-          <div className="grid items-center gap-6 rounded-lg border border-outline bg-surface p-6 shadow-sm lg:grid-cols-2 lg:gap-8 lg:p-10">
-            <div className="flex flex-col gap-2">
-              <h2 className="font-display text-2xl font-semibold text-primary">Stay updated</h2>
-              <p className="text-on-surface-muted">Get curated opportunities and {site.shortName} updates straight to your inbox.</p>
-            </div>
-            <NewsletterForm compact />
+      {/* How AGA helps */}
+      <section className="bg-soft">
+        <Wrap className="flex flex-col gap-7 py-12 md:gap-14 md:py-24">
+          <h2 className={`${h2} max-w-[640px]`}>How AGA helps</h2>
+          <div className="flex flex-col border-t border-ink md:grid md:grid-cols-4">
+            {help.map(([t, d], i) => (
+              <div
+                key={t}
+                className={`flex flex-col border-b border-hair py-5 last:border-b-0 md:gap-3 md:border-b-0 md:pb-0 md:pt-7 ${i < 3 ? "md:pr-6" : ""}`}
+              >
+                <div className="font-display text-lg font-semibold md:text-xl">{t}</div>
+                <p className="m-0 mt-2 text-[15px] leading-[1.6] text-grey md:mt-0 md:text-base">{d}</p>
+              </div>
+            ))}
           </div>
-        </div>
+        </Wrap>
+      </section>
+
+      {/* Initiatives */}
+      <section>
+        <Wrap className="flex flex-col gap-6 py-12 md:gap-12 md:py-24">
+          <h2 className={h2}>Our initiatives</h2>
+          <div className="grid gap-6 md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:gap-5">
+            {initiativeCards.map((c, i) => {
+              const cls = `box-border flex min-h-[200px] flex-col justify-between gap-6 rounded-xl p-6 md:min-h-[280px] md:gap-0 md:p-8 ${
+                i === 0 ? "bg-ink text-white" : "border border-ink"
+              }`;
+              const body = (
+                <>
+                  <span className="font-display text-[22px] font-semibold md:text-2xl">{c.name}</span>
+                  <span className={`text-[15px] leading-[1.55] md:text-base ${i === 0 ? "text-warm" : "text-grey"}`}>{c.line} →</span>
+                </>
+              );
+              return c.href ? <Link key={i} href={c.href} className={cls}>{body}</Link> : <div key={i} className={cls}>{body}</div>;
+            })}
+          </div>
+        </Wrap>
+      </section>
+
+      {/* Opportunity Desk */}
+      <section className="bg-ink text-white">
+        <Wrap className="grid gap-6 py-12 md:py-24 lg:grid-cols-2 lg:items-center lg:gap-14">
+          <div className="flex flex-col gap-6">
+            <h2 className={h2}><span className="hl">Opportunity Desk</span></h2>
+            <p className="m-0 max-w-[520px] text-base leading-[1.6] text-warm md:text-lg">
+              Scholarships, fellowships, internships and grants, posted first on our WhatsApp channel. A full searchable Desk is coming soon.
+            </p>
+            <div className="flex flex-col gap-3 md:flex-row md:flex-wrap">
+              <WhatsAppCta location="home-desk" variant="light" label="Join the channel →" />
+              <Link href="/newsletter" className="flex h-[52px] items-center justify-center rounded-full border border-white px-6 text-[15px] font-semibold">
+                Get the newsletter
+              </Link>
+            </div>
+          </div>
+          {site.whatsappChannelUrl ? (
+            <div className="hidden justify-self-center lg:block"><QrCode value={site.whatsappChannelUrl} /></div>
+          ) : (
+            <div
+              role="img"
+              aria-label="QR code appears here once the channel link is set"
+              className="hidden h-[200px] w-[200px] items-center justify-center justify-self-center rounded-xl bg-white text-center text-xs uppercase tracking-[0.12em] text-grey lg:flex"
+            >
+              QR code
+            </div>
+          )}
+        </Wrap>
+      </section>
+
+      {/* News & Resources */}
+      <section>
+        <Wrap className="flex flex-col gap-6 py-12 md:gap-12 md:py-24">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 md:gap-6">
+            <h2 className={h2}>News &amp; Resources</h2>
+            <Link href="/news" className="whitespace-nowrap border-b border-ink pb-0.5 text-sm font-semibold md:text-[15px]">View all →</Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
+            {articles.map((a, i) => (
+              <Link key={a.href} href={a.href} className={`flex flex-col gap-3 md:gap-4 ${i === 2 ? "max-md:hidden" : ""}`}>
+                <PhotoSlot label="Image" tone="light" className="aspect-video w-full items-center justify-center md:aspect-[4/3]" />
+                <div className="font-display text-lg font-semibold leading-[1.3] md:text-xl">{a.title}</div>
+                <div className="text-sm text-grey">{a.meta}</div>
+              </Link>
+            ))}
+          </div>
+        </Wrap>
+      </section>
+
+      {/* Partner */}
+      <section className="bg-soft">
+        <Wrap className="grid gap-5 py-12 md:gap-12 md:py-24 lg:grid-cols-2 lg:items-center">
+          <h2 className={h2}>Partner with us</h2>
+          <div className="flex flex-col gap-5 md:gap-6">
+            <p className="m-0 text-base leading-[1.6] text-grey md:text-lg">
+              We work with institutions, funders and organisations that want to widen access to opportunity for young Africans.
+            </p>
+            <Link href="/partnerships" className="flex h-[52px] items-center justify-center rounded-full bg-ink px-6 text-[15px] font-semibold text-white md:self-start">
+              Explore partnerships →
+            </Link>
+          </div>
+        </Wrap>
       </section>
     </>
   );

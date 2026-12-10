@@ -10,7 +10,7 @@ export default function Contact() {
     <>
       <PageHeader eyebrow="Contact" title="We would like to hear from you" />
       <Section>
-        {site.contactEmail && <p className="mb-6 text-muted">Or email us at <a className="font-semibold text-indigo underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}
+        {site.contactEmail && <p className="mb-6 text-grey">Or email us at <a className="font-semibold text-ink underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}
         <ContactForm type="contact" />
       </Section>
     </>

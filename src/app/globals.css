@@ -1,63 +1,49 @@
 @import "tailwindcss";
 
-/* AGA design system (stitch_african_genius_accelerator_homepage/african_genius_accelerator_design_system.md) */
+/* AGA design (replicated from the Claude design canvas "AGA hero mockup"):
+   monochrome ink on white, one gold highlight, Sora headings + Inter body, pill buttons. */
 @theme inline {
-  --color-primary: #14213d;
-  --color-primary-soft: #edf0ff;
-  --color-primary-muted: #3a4664;
-  --color-accent-gold: #f2a900;
-  --color-accent-gold-hover: #e39e00;
-  --color-accent-gold-soft: #ffeeda;
-  --color-terracotta: #c8553d;
-  --color-terracotta-soft: #ffede9;
-  --color-terracotta-dark: #842411;
-  --color-teal: #1f8a8a;
-  --color-teal-dark: #006a6a;
-  --color-teal-soft: #e6f7f7;
-  --color-teal-ink: #003737;
-  --color-background: #fbf8f3;
-  --color-surface: #ffffff;
-  --color-surface-warm: #f3f0eb;
-  --color-on-surface-muted: #45464d;
-  --color-outline: #e5e2dd;
-  --color-outline-strong: #c8c6c2;
-  /* legacy names used by inner pages */
-  --color-indigo: #14213d;
-  --color-indigo-soft: #26365c;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #2b2b29;
+  --color-grey: #4a4a48;
+  --color-mute: #6b6a66;
+  --color-hair: #e4e2dc;
+  --color-soft: #f5f4f0;
+  --color-warm: #d6d4ce;
   --color-gold: #f2a900;
-  --color-gold-soft: #ffeeda;
-  --color-paper: #fbf8f3;
-  --color-ink: #14213d;
-  --color-muted: #45464d;
-  --color-line: #e5e2dd;
+  --color-gold-ink: #8a5a00;
+  --color-footline: #3a3a38;
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-card: 0 8px 24px rgba(20, 33, 61, 0.06);
+  --font-display: var(--font-sora), system-ui, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* Base rules must sit in the base layer, or they override Tailwind utilities (e.g. text-white on links). */
+@layer base {
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
 
-body {
-  background: var(--color-paper);
-  color: var(--color-primary);
-  font-family: var(--font-sans);
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    opacity: 0.72;
+  }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  color: var(--color-indigo);
-  letter-spacing: -0.01em;
-}
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
 
-:focus-visible {
-  outline: 3px solid var(--color-gold);
-  outline-offset: 2px;
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -70,12 +56,18 @@ h3 {
   }
 }
 
+/* The gold highlight under part of a headline */
+.hl {
+  box-shadow: inset 0 -0.2em 0 var(--color-gold);
+}
+
 /* Long-form text (articles, legal pages) */
 .prose-aga p,
 .prose-aga ul,
 .prose-aga ol {
   margin-bottom: 1rem;
   line-height: 1.7;
+  color: var(--color-grey);
 }
 .prose-aga ul {
   list-style: disc;
@@ -87,10 +79,9 @@ h3 {
 }
 .prose-aga h2 {
   font-size: 1.4rem;
-  font-weight: 700;
+  font-weight: 600;
   margin: 2rem 0 0.75rem;
 }
 .prose-aga a {
-  color: var(--color-indigo);
   text-decoration: underline;
 }

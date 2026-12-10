@@ -1,62 +1,46 @@
 import Link from "next/link";
-import { Menu } from "lucide-react";
 import { nav } from "@/config/site";
 import WhatsAppCta from "./WhatsAppCta";
-import { LogoMark } from "./Logo";
-
-const link = "inline-flex min-h-12 items-center rounded-md px-3 text-sm font-semibold hover:bg-surface-warm";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-outline bg-surface">
+    <header className="sticky top-0 z-30 border-b border-hair bg-white">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-accent-gold focus:px-3 focus:py-2 focus:text-primary"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-gold focus:px-3 focus:py-2"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 lg:gap-6 lg:px-8 lg:py-4">
-        <Link href="/" className="flex min-h-12 min-w-0 shrink-0 items-center gap-2 rounded-sm lg:gap-3">
-          <LogoMark />
-          <span className="flex min-w-0 flex-col">
-            <span className="font-display text-lg font-bold leading-none text-primary lg:text-xl">AGA</span>
-            <span className="truncate text-xs font-semibold leading-tight text-on-surface-muted">African Genius Accelerator</span>
-          </span>
+      <div className="relative mx-auto flex h-16 max-w-[1440px] items-center justify-between pl-4 pr-3 xl:h-[72px] xl:px-6">
+        <Link href="/" className="flex items-baseline gap-3">
+          <span className="text-[22px] font-semibold tracking-[0.04em] xl:text-2xl">AGA</span>
+          <span className="hidden text-[11px] uppercase tracking-[0.14em] text-mute md:inline">African Genius Accelerator</span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary" className="hidden gap-7 text-sm xl:flex">
           {nav.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              className={`${link} ${n.emphasis ? "text-teal-dark hover:bg-teal-soft" : "text-primary"}`}
-            >
-              {n.label}
-            </Link>
+            <Link key={n.href} href={n.href}>{n.label}</Link>
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          <WhatsAppCta location="header" small className="max-w-[9.5rem] sm:max-w-none" />
-          {/* CSS-only mobile menu, works without JavaScript */}
-          <details className="group lg:hidden">
+        <div className="flex items-center gap-2">
+          <WhatsAppCta location="header" variant="header" label="Join our WhatsApp channel" className="max-md:hidden" />
+          <WhatsAppCta location="header-mobile" variant="header" label="Join WhatsApp" className="md:hidden" />
+          {/* CSS-only menu so it works without JavaScript */}
+          <details className="xl:hidden">
             <summary
-              aria-label="Open navigation menu"
-              className="flex h-12 w-12 cursor-pointer list-none items-center justify-center rounded-md border border-outline bg-surface text-primary hover:bg-surface-warm [&::-webkit-details-marker]:hidden"
+              aria-label="Open menu"
+              className="flex h-11 w-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"
             >
-              <Menu size={22} aria-hidden="true" />
+              <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+                <path d="M3 6h16M3 11h16M3 16h16" stroke="#0A0A0A" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+              </svg>
             </summary>
-            <nav
-              aria-label="Mobile navigation"
-              className="absolute inset-x-0 top-full border-b border-t border-outline bg-surface px-5 py-4 shadow-lg"
-            >
-              <ul className="flex flex-col gap-1">
+            <nav aria-label="Menu" className="absolute inset-x-0 top-full border-b border-hair bg-white px-5 py-3 shadow-[0_8px_24px_rgba(0,0,0,.08)]">
+              <ul>
                 {nav.map((n) => (
                   <li key={n.href}>
-                    <Link
-                      href={n.href}
-                      className={`flex min-h-12 items-center rounded-md px-3 text-[15px] font-semibold hover:bg-surface-warm ${n.emphasis ? "text-teal-dark" : "text-primary"}`}
-                    >
+                    <Link href={n.href} className="flex min-h-12 items-center border-b border-hair text-[15px] font-medium last:border-b-0">
                       {n.label}
                     </Link>
                   </li>

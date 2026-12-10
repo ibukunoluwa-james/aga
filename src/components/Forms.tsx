@@ -18,15 +18,15 @@ async function post(url: string, payload: unknown): Promise<State> {
   }
 }
 
-const field = "mt-1 min-h-12 w-full rounded-md border border-outline-strong bg-surface px-4 py-3 text-primary placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary";
+const field = "mt-1 h-12 w-full box-border rounded-xl border border-ink bg-white px-4 text-[15px] placeholder:text-mute";
 const button =
-  "min-h-12 rounded-md bg-accent-gold px-6 py-3 text-[15px] font-semibold text-primary transition-colors duration-150 hover:bg-accent-gold-hover disabled:opacity-60";
+  "h-[52px] rounded-full bg-ink px-6 text-[15px] font-semibold text-white disabled:opacity-60";
 
 function Status({ s, ok }: { s: State; ok: string }) {
   return (
     <div role="status" aria-live="polite" className="mt-3 text-sm">
-      {s.status === "done" && <p className="font-semibold text-teal-dark">{ok}</p>}
-      {s.status === "error" && <p className="font-semibold text-terracotta-dark">{s.message}</p>}
+      {s.status === "done" && <p className="font-semibold ">{ok}</p>}
+      {s.status === "error" && <p className="font-semibold underline">{s.message}</p>}
     </div>
   );
 }
@@ -65,7 +65,7 @@ export function ContactForm({ type }: { type: "contact" | "partnership" }) {
       )}
       <label className="block font-medium">
         {type === "partnership" ? "How would you like to partner with us?" : "Message"}
-        <textarea name="message" required minLength={10} maxLength={4000} rows={6} className={field} />
+        <textarea name="message" required minLength={10} maxLength={4000} rows={6} className={`${field} h-auto py-3`} />
       </label>
       <button disabled={s.status === "sending"} className={button}>
         {s.status === "sending" ? "Sending…" : "Send message"}
@@ -94,11 +94,11 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           <span className={compact ? "sr-only" : ""}>Email address</span>
           <input name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={field} />
         </label>
-        <button disabled={s.status === "sending"} className={`${button} ${compact ? "self-end" : ""}`}>
+        <button disabled={s.status === "sending"} className={button}>
           {s.status === "sending" ? "Subscribing…" : "Subscribe"}
         </button>
       </div>
-      <label className="mt-3 flex items-start gap-2 text-sm text-on-surface-muted">
+      <label className="mt-3 flex items-start gap-2 text-sm text-grey">
         <input type="checkbox" name="consent" required className="mt-1" />
         I agree to receive the AGA newsletter and can unsubscribe at any time. We will email you to confirm.
       </label>

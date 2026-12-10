@@ -6,7 +6,7 @@ export default function ShareButtons({ url, title }: { url: string; title: strin
   const [copied, setCopied] = useState(false);
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(title);
-  const link = "rounded-full border border-indigo px-3 py-1.5 text-sm font-medium text-indigo hover:bg-indigo hover:text-white";
+  const link = "rounded-full border border-ink px-3 py-1.5 text-sm font-medium";
   return (
     <div className="flex flex-wrap items-center gap-2" aria-label="Share this page">
       <a className={link} target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${t}%20${u}`}>WhatsApp</a>

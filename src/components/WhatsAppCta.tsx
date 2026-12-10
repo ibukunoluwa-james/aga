@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
 import { site } from "@/config/site";
 
 declare global {
@@ -10,48 +9,42 @@ declare global {
   }
 }
 
-const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 text-[15px] font-semibold transition-colors duration-150";
+type Variant = "solid" | "outline" | "light" | "outline-light" | "header";
+
+const styles: Record<Variant, string> = {
+  solid: "h-[52px] gap-[10px] bg-ink px-6 text-[15px] font-semibold text-white",
+  outline: "h-[52px] border border-ink px-6 text-[15px] font-semibold",
+  light: "h-[52px] bg-white px-6 text-[15px] font-semibold text-ink",
+  "outline-light": "h-[52px] border border-white px-6 text-[15px] font-semibold",
+  header: "h-11 border border-ink px-[14px] text-[13px] font-medium md:px-[18px] md:text-sm md:font-semibold",
+};
 
 /**
  * Spec F22/F24: join button that fires an analytics event on every click.
- * `fallbackToDesk`: until the channel link is set, point to the Opportunity Desk page
- * instead of showing a dead button (use false on the Desk page itself).
+ * Until the channel link is set it points at /opportunity-desk instead of being a dead link.
  */
 export default function WhatsAppCta({
   location,
   label = "Join our WhatsApp channel",
+  variant = "solid",
+  arrow = false,
   className = "",
-  fallbackToDesk = true,
-  small = false,
 }: {
   location: string;
   label?: string;
+  variant?: Variant;
+  arrow?: boolean;
   className?: string;
-  fallbackToDesk?: boolean;
-  small?: boolean;
 }) {
-  const colours = "bg-accent-gold text-primary hover:bg-accent-gold-hover";
-  const size = small ? "px-3 text-xs sm:px-5 sm:text-[15px]" : "";
+  const cls = `flex items-center justify-center rounded-full box-border ${styles[variant]} ${className}`;
   const content = (
     <>
-      <MessageCircle size={20} aria-hidden="true" className="shrink-0" />
-      <span className="text-left leading-tight">{label}</span>
+      {label}
+      {arrow && <span aria-hidden="true">→</span>}
     </>
   );
   if (!site.whatsappChannelUrl) {
-    if (!fallbackToDesk) {
-      return (
-        <span aria-disabled="true" className={`${base} cursor-not-allowed bg-outline text-on-surface-muted ${className}`}>
-          WhatsApp channel launching soon
-        </span>
-      );
-    }
-    return (
-      <Link href="/opportunity-desk" className={`${base} ${colours} ${size} ${className}`}>
-        {content}
-      </Link>
-    );
+    return <Link href="/opportunity-desk" className={cls}>{content}</Link>;
   }
   return (
     <a
@@ -59,7 +52,7 @@ export default function WhatsAppCta({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => window.plausible?.("WhatsApp Join Click", { props: { location } })}
-      className={`${base} ${colours} ${size} ${className}`}
+      className={cls}
     >
       {content}
     </a>

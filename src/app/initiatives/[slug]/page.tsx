@@ -19,16 +19,16 @@ export default async function InitiativePage(props: PageProps<"/initiatives/[slu
   return (
     <>
       <PageHeader eyebrow="Initiative" title={i.name} intro={i.summary} />
-      <Section title="Purpose"><p className="max-w-3xl text-lg text-muted">{i.purpose}</p></Section>
+      <Section title="Purpose"><p className="max-w-3xl text-lg text-grey">{i.purpose}</p></Section>
       <Section title="What we do">
-        <ul className="max-w-3xl list-disc space-y-2 pl-5 text-muted">
+        <ul className="max-w-3xl list-disc space-y-2 pl-5 text-grey">
           {i.activities.map((a) => <li key={a}>{a}</li>)}
         </ul>
       </Section>
-      <Section title="Intended impact"><p className="max-w-3xl text-muted">{i.impact}</p></Section>
+      <Section title="Intended impact"><p className="max-w-3xl text-grey">{i.impact}</p></Section>
       {i.href && (
         <Section>
-          <Link href={i.href} className="rounded-full bg-gold px-6 py-3 font-semibold text-indigo hover:bg-[#ffbf2e]">Visit {i.name}</Link>
+          <Link href={i.href} className="flex h-[52px] w-fit items-center rounded-full bg-ink px-6 text-[15px] font-semibold text-white">Visit {i.name}</Link>
         </Section>
       )}
     </>
