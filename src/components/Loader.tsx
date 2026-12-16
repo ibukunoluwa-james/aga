@@ -1,4 +1,4 @@
-/** Full-screen AGA cover shown for 2.5 seconds on the first load of a session, then faded away by CSS. */
+/** Full-screen AGA cover shown for 2.5 seconds on every full page load, then faded away by CSS. */
 export default function Loader() {
   return (
     <div

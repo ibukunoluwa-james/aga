@@ -12,6 +12,10 @@
   --color-warm: #d9d6cf;
   --color-page: #f7f6f3;
   --color-accent: #c4472d;
+  --color-accent-ink: #a63a23;
+  --color-clay-soft: #e58a73;
+  --color-stone: #8b877f;
+  --color-chip: #2a2724;
   --color-footline: #3a3733;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-sora), system-ui, sans-serif;
@@ -56,6 +60,11 @@
   }
   .loader {
     display: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
@@ -189,27 +198,30 @@
   animation: page-settle 0.8s cubic-bezier(0.65, 0, 0.35, 1) 2.5s both;
 }
 
-/* Already shown this session (set by the inline script in layout.tsx): skip the cover. */
-.no-loader .loader {
-  display: none;
-}
-.no-loader .page-settle {
-  animation: none;
-}
-
-/* Page transition: the old page lifts up while the new page opens from a small box
-   until it fills the screen (React <ViewTransition> + View Transitions API). */
+/* Page transition (TransitionNav board): the whole page, navbar included, lifts by a third of
+   the screen and dims, while the new page opens from a small centred box to full screen. */
 @keyframes page-lift {
-  from { transform: none; }
-  to { transform: translateY(-380px); }
+  to { transform: translateY(-36vh); filter: brightness(0.65); }
 }
 @keyframes page-open {
-  from { clip-path: inset(40% 41% round 28px); }
-  to { clip-path: inset(0 round 0); }
+  from { clip-path: inset(calc(50vh - 90px) calc(50% - 140px) calc(100% - 50vh - 90px) round 24px); }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}
+@keyframes page-open-sm {
+  from { clip-path: inset(calc(50vh - 80px) calc(50% - 60px) calc(100% - 50vh - 80px) round 24px); }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}
+::view-transition-group(.page-in) {
+  z-index: 2;
 }
 ::view-transition-old(.page-out) {
-  animation: page-lift 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: page-lift 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 ::view-transition-new(.page-in) {
-  animation: page-open 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: page-open 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@media (max-width: 767px) {
+  ::view-transition-new(.page-in) {
+    animation-name: page-open-sm;
+  }
 }

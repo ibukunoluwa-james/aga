@@ -133,19 +133,22 @@ export default function Home() {
         </Wrap>
       </section>
 
-      {/* Partner */}
-      <section className="bg-soft">
-        <Wrap className="grid gap-5 py-12 md:gap-12 md:py-24 lg:grid-cols-2 lg:items-center">
-          <h2 className={h2}>Partner with us</h2>
-          <div className="flex flex-col gap-5 md:gap-6">
-            <p className="m-0 text-base leading-[1.6] text-grey md:text-lg">
-              We work with institutions, funders and organisations that want to widen access to opportunity for young Africans.
-            </p>
-            <Link href="/partnerships" className="flex h-[52px] items-center justify-center rounded-full bg-ink px-6 text-[15px] font-semibold text-white md:self-start">
+      {/* Partner: full clay block with an oversized headline */}
+      <section className="bg-accent text-white">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-[72px] md:gap-8 md:px-20 md:py-32">
+          <span className="text-xs font-semibold uppercase tracking-[0.1em] opacity-85 md:text-[13px]">Partnerships</span>
+          <h2 className="m-0 max-w-[900px] whitespace-nowrap font-display text-[42px] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-[72px] lg:text-[112px] lg:leading-none">
+            Partner with us
+          </h2>
+          <p className="m-0 max-w-[620px] text-[17px] leading-[1.55] md:text-[22px]">
+            We work with institutions, funders and organisations that want to widen access to opportunity for young Africans.
+          </p>
+          <div className="flex">
+            <Link href="/partnerships" className="flex h-[52px] items-center rounded-full bg-ink px-6 text-[15px] font-semibold text-white md:h-14 md:px-[30px] md:text-base">
               Explore partnerships →
             </Link>
           </div>
-        </Wrap>
+        </div>
       </section>
 
       {/* Contact */}

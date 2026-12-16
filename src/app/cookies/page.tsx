@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { PageHeader, Prose } from "@/components/ui";
+import { Note, PageHeader, Section } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Cookie notice" };
 
 export default function Page() {
   return (
     <>
-      <PageHeader title="Cookie notice" />
-      <Prose>
-        <p><strong>Draft placeholder.</strong> This page must be replaced with text reviewed by a qualified adviser for the jurisdictions AGA serves (for example Nigeria, South Africa, Kenya and the EU) before launch.</p>
-      </Prose>
+      <PageHeader eyebrow="Legal" title="Cookie notice" />
+      <Section flush>
+        <Note label="Draft placeholder">
+          This page must be replaced with text reviewed by a qualified adviser for the jurisdictions AGA serves (for example Nigeria, South Africa, Kenya and the EU) before launch.
+        </Note>
+      </Section>
     </>
   );
 }

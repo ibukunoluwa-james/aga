@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Card, PageHeader, Section } from "@/components/ui";
+import { NumberBadge, NumberList, PageHeader, Panel, Section, Tile } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -12,6 +12,14 @@ const values = [
   ["Inclusion", "Everyone is welcome regardless of background, qualifications or location."],
   ["Integrity", "We point to official sources and are honest about what we know."],
   ["Empowerment", "We help people take practical steps towards their goals."],
+];
+const objectives = [
+  "Establish identity and visibility.",
+  "Expand access to opportunities.",
+  "Empower individuals.",
+  "Build a community.",
+  "Attract partnerships.",
+  "Showcase impact.",
 ];
 const focus = [
   "Information and awareness",
@@ -27,37 +35,32 @@ export default function About() {
     <>
       <PageHeader eyebrow="About us" title="Accelerating potential. Expanding access. Enabling impact." />
       <Section title="Who we are">
-        <p className="max-w-3xl text-lg leading-relaxed text-grey">
+        <p className="m-0 max-w-[860px] text-lg leading-[1.6] md:text-[22px]">
           African Genius Accelerator (AGA) is the parent organisation under which several initiatives and programmes operate, including the Opportunity Desk. We believe individuals have enormous potential, but not everyone has equal access to the resources, networks and opportunities needed to realise it.
         </p>
-      </Section>
-      <Section>
-        <div className="grid gap-6 md:grid-cols-2">
-          <Card><h2 className="text-xl font-semibold">Vision</h2><p className="mt-2 text-grey">A world where access, information and guidance, not circumstance, decide who reaches their potential.</p></Card>
-          <Card><h2 className="text-xl font-semibold">Mission</h2><p className="mt-2 text-grey">To make opportunities more visible, accessible and actionable, and to help people prepare for them.</p></Card>
+        <div className="grid gap-5 md:grid-cols-2">
+          <Panel label="Vision">A world where access, information and guidance, not circumstance, decide who reaches their potential.</Panel>
+          <Panel label="Mission">To make opportunities more visible, accessible and actionable, and to help people prepare for them.</Panel>
         </div>
       </Section>
-      <Section title="Objectives">
-        <ol className="grid max-w-3xl list-decimal gap-2 pl-5 text-grey">
-          <li>Establish identity and visibility.</li>
-          <li>Expand access to opportunities.</li>
-          <li>Empower individuals.</li>
-          <li>Build a community.</li>
-          <li>Attract partnerships.</li>
-          <li>Showcase impact.</li>
-        </ol>
+      <Section tone="panel" title="Objectives">
+        <NumberList items={objectives} />
       </Section>
       <Section title="Our values">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {values.map(([t, d]) => (
-            <Card key={t}><h3 className="font-semibold">{t}</h3><p className="mt-2 text-sm text-grey">{d}</p></Card>
+            <Tile key={t} title={t}>{d}</Tile>
           ))}
         </div>
       </Section>
-      <Section title="Areas of focus">
-        <ul className="flex flex-wrap gap-3">
-          {focus.map((f) => (
-            <li key={f} className="rounded-full bg-soft px-4 py-2 text-sm font-medium text-ink">{f}</li>
+      <Section tone="dark" title="Areas of focus">
+        <p className="m-0 max-w-[680px] text-[17px] leading-[1.6] text-warm md:text-lg">How AGA helps, in six steps.</p>
+        <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-3">
+          {focus.map((f, i) => (
+            <li key={f} className="flex items-center gap-3.5 rounded-[14px] border border-footline p-4">
+              <NumberBadge n={i + 1} />
+              <span className="text-base font-semibold">{f}</span>
+            </li>
           ))}
         </ul>
       </Section>

@@ -18,9 +18,10 @@ async function post(url: string, payload: unknown): Promise<State> {
   }
 }
 
-const field = "mt-1 h-12 w-full box-border rounded-xl border border-ink bg-white px-4 text-[15px] placeholder:text-mute";
+const field = "w-full box-border h-[52px] rounded-xl border border-stone bg-white px-4 text-base text-ink placeholder:text-mute";
+const label = "flex flex-col gap-2 text-sm font-semibold";
 const button =
-  "h-[52px] rounded-full bg-ink px-6 text-[15px] font-semibold text-white disabled:opacity-60";
+  "h-14 rounded-full bg-accent px-[30px] text-base font-semibold text-white disabled:opacity-60";
 
 function Status({ s, ok }: { s: State; ok: string }) {
   return (
@@ -50,24 +51,24 @@ export function ContactForm({ type }: { type: "contact" | "partnership" }) {
     if (r.status === "done") form.reset();
   }
   return (
-    <form onSubmit={onSubmit} className="relative max-w-xl space-y-4">
+    <form onSubmit={onSubmit} className="relative flex w-full max-w-[640px] flex-col gap-[18px]">
       <Honeypot />
-      <label className="block font-medium">Name
+      <label className={label}>Name
         <input name="name" required maxLength={120} autoComplete="name" className={field} />
       </label>
-      <label className="block font-medium">Email
+      <label className={label}>Email
         <input name="email" type="email" required autoComplete="email" className={field} />
       </label>
       {type === "partnership" && (
-        <label className="block font-medium">Organisation
+        <label className={label}>Organisation
           <input name="organisation" maxLength={160} autoComplete="organization" className={field} />
         </label>
       )}
-      <label className="block font-medium">
+      <label className={label}>
         {type === "partnership" ? "How would you like to partner with us?" : "Message"}
-        <textarea name="message" required minLength={10} maxLength={4000} rows={6} className={`${field} h-auto py-3`} />
+        <textarea name="message" required minLength={10} maxLength={4000} rows={6} className={`${field} h-[140px] resize-y py-3.5`} />
       </label>
-      <button disabled={s.status === "sending"} className={button}>
+      <button disabled={s.status === "sending"} className={`${button} self-start`}>
         {s.status === "sending" ? "Sending…" : "Send message"}
       </button>
       <Status s={s} ok="Thank you. We have received your message." />
@@ -87,19 +88,19 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     if (r.status === "done") form.reset();
   }
   return (
-    <form onSubmit={onSubmit} className="relative max-w-xl">
+    <form onSubmit={onSubmit} className="relative w-full max-w-[640px]">
       <Honeypot />
-      <div className={compact ? "flex flex-col gap-2 sm:flex-row" : "space-y-3"}>
-        <label className="block flex-1 font-medium">
+      <div className={compact ? "flex flex-col gap-2 sm:flex-row" : "flex flex-col gap-[18px]"}>
+        <label className={`${label} flex-1`}>
           <span className={compact ? "sr-only" : ""}>Email address</span>
           <input name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={field} />
         </label>
-        <button disabled={s.status === "sending"} className={button}>
+        <button disabled={s.status === "sending"} className={`${button} ${compact ? "" : "self-start"}`}>
           {s.status === "sending" ? "Subscribing…" : "Subscribe"}
         </button>
       </div>
-      <label className="mt-3 flex items-start gap-2 text-sm text-grey">
-        <input type="checkbox" name="consent" required className="mt-1" />
+      <label className="mt-[18px] flex items-start gap-3 text-[15px] leading-[1.5] text-grey">
+        <input type="checkbox" name="consent" required className="mt-px size-[22px] flex-none accent-accent" />
         I agree to receive the AGA newsletter and can unsubscribe at any time. We will email you to confirm.
       </label>
       <Status s={s} ok="Almost done. Check your inbox to confirm your subscription." />
