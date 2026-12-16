@@ -77,7 +77,7 @@ export default function SiteMenu() {
         aria-expanded={open}
         aria-controls="site-menu"
         aria-label="Open menu"
-        className="group/menu grid size-11 place-items-center rounded-full border border-hair bg-white transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-px hover:bg-soft active:scale-95"
+        className="group/menu grid size-11 place-items-center rounded-full border border-hair bg-page transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-px hover:bg-soft active:scale-95"
       >
         <span aria-hidden="true" className="flex w-[18px] flex-col items-end gap-[5px]">
           <span className="h-[1.5px] w-full rounded-full bg-current" />
@@ -93,7 +93,7 @@ export default function SiteMenu() {
         aria-label="Menu"
         aria-hidden={!open}
         data-open={open}
-        className="menu-curtain fixed inset-0 z-[80] overflow-y-auto bg-white"
+        className="menu-curtain fixed inset-0 z-[80] overflow-y-auto bg-page"
       >
         <div className="mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-5 md:px-16">
           <div className="menu-fade flex h-16 shrink-0 items-center justify-between xl:h-[72px]">

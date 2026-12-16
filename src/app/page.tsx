@@ -5,16 +5,10 @@ import { news } from "@/content/posts";
 import { resources } from "@/content/resources";
 import { formatDate, PhotoSlot, Wrap } from "@/components/ui";
 import WhatsAppCta from "@/components/WhatsAppCta";
+import HowItHelps from "@/components/HowItHelps";
 import QrCode from "@/components/QrCode";
 
 const h2 = "m-0 font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[40px]";
-
-const help = [
-  ["Access", "Opening doors to opportunities that are hard to find or reach."],
-  ["Information", "Clear, trusted guidance on what exists and how to apply."],
-  ["Exposure", "Connecting young people to networks, mentors and ideas."],
-  ["Guidance", "Support to turn potential into a plan and a next step."],
-];
 
 // Only confirmed initiatives are listed (currently the Opportunity Desk).
 const initiativeCards: { name: string; line: string; href: string }[] = initiatives.map((i) => ({
@@ -67,23 +61,8 @@ export default function Home() {
         </Wrap>
       </section>
 
-      {/* How AGA helps */}
-      <section className="bg-soft">
-        <Wrap className="flex flex-col gap-7 py-12 md:gap-14 md:py-24">
-          <h2 className={`${h2} max-w-[640px]`}>How AGA helps</h2>
-          <div className="flex flex-col border-t border-ink md:grid md:grid-cols-4">
-            {help.map(([t, d], i) => (
-              <div
-                key={t}
-                className={`flex flex-col border-b border-hair py-5 last:border-b-0 md:gap-3 md:border-b-0 md:pb-0 md:pt-7 ${i < 3 ? "md:pr-6" : ""}`}
-              >
-                <div className="font-display text-lg font-semibold md:text-xl">{t}</div>
-                <p className="m-0 mt-2 text-[15px] leading-[1.6] text-grey md:mt-0 md:text-base">{d}</p>
-              </div>
-            ))}
-          </div>
-        </Wrap>
-      </section>
+      {/* How AGA helps: pinned dial that advances as you scroll */}
+      <HowItHelps />
 
       {/* Initiatives */}
       <section>
@@ -127,7 +106,7 @@ export default function Home() {
             <div
               role="img"
               aria-label="QR code appears here once the channel link is set"
-              className="hidden h-[200px] w-[200px] items-center justify-center justify-self-center rounded-xl bg-white text-center text-xs uppercase tracking-[0.12em] text-grey lg:flex"
+              className="hidden h-[200px] w-[200px] items-center justify-center justify-self-center rounded-xl bg-page text-center text-xs uppercase tracking-[0.12em] text-grey lg:flex"
             >
               QR code
             </div>
@@ -165,6 +144,17 @@ export default function Home() {
             <Link href="/partnerships" className="flex h-[52px] items-center justify-center rounded-full bg-ink px-6 text-[15px] font-semibold text-white md:self-start">
               Explore partnerships →
             </Link>
+          </div>
+        </Wrap>
+      </section>
+
+      {/* Contact */}
+      <section>
+        <Wrap className="grid items-center gap-8 py-12 md:grid-cols-[repeat(auto-fit,minmax(280px,1fr))] md:gap-12 md:py-24">
+          <h2 className={h2}>Contact</h2>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/contact" className="flex h-[52px] items-center rounded-full bg-ink px-6 text-[15px] font-semibold text-page">Get in touch</Link>
+            <WhatsAppCta location="home-contact" variant="outline" label="Join our WhatsApp channel" />
           </div>
         </Wrap>
       </section>

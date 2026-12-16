@@ -12,9 +12,9 @@ declare global {
 type Variant = "solid" | "outline" | "light" | "outline-light" | "header";
 
 const styles: Record<Variant, string> = {
-  solid: "h-[52px] gap-[10px] bg-ink px-6 text-[15px] font-semibold text-white",
+  solid: "h-[52px] gap-[10px] bg-accent px-6 text-[15px] font-semibold text-white",
   outline: "h-[52px] border border-ink px-6 text-[15px] font-semibold",
-  light: "h-[52px] bg-white px-6 text-[15px] font-semibold text-ink",
+  light: "h-[52px] bg-accent px-6 text-[15px] font-semibold text-white",
   "outline-light": "h-[52px] border border-white px-6 text-[15px] font-semibold",
   header: "font-display h-11 border border-ink px-[14px] text-[13px] font-medium md:px-[18px] md:text-sm md:font-semibold",
 };
