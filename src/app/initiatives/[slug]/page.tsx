@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getInitiative, initiatives } from "@/content/initiatives";
-import { PageHeader, Section } from "@/components/ui";
+import { ButtonLink, DotList, Eyebrow, PageHeader, Section } from "@/components/ui";
 
 export function generateStaticParams() {
   return initiatives.map((i) => ({ slug: i.slug }));
@@ -18,19 +17,21 @@ export default async function InitiativePage(props: PageProps<"/initiatives/[slu
   if (!i) notFound();
   return (
     <>
-      <PageHeader eyebrow="Initiative" title={i.name} intro={i.summary} />
-      <Section title="Purpose"><p className="max-w-3xl text-lg text-grey">{i.purpose}</p></Section>
-      <Section title="What we do">
-        <ul className="max-w-3xl list-disc space-y-2 pl-5 text-grey">
-          {i.activities.map((a) => <li key={a}>{a}</li>)}
-        </ul>
+      <PageHeader eyebrow="Initiative" title={i.name} intro={i.summary}>
+        {i.href && <ButtonLink href={i.href}>Visit {i.name} →</ButtonLink>}
+      </PageHeader>
+      <Section tone="panel" title="Purpose">
+        <p className="m-0 max-w-[860px] text-lg leading-[1.6] md:text-[22px]">{i.purpose}</p>
       </Section>
-      <Section title="Intended impact"><p className="max-w-3xl text-grey">{i.impact}</p></Section>
-      {i.href && (
-        <Section>
-          <Link href={i.href} className="flex h-[52px] w-fit items-center rounded-full bg-ink px-6 text-[15px] font-semibold text-white">Visit {i.name}</Link>
-        </Section>
-      )}
+      <Section title="What we do">
+        <DotList items={i.activities} />
+      </Section>
+      <Section flush>
+        <div className="box-border flex flex-col gap-3 rounded-2xl bg-accent p-7 text-white md:p-12">
+          <Eyebrow className="!text-warm">Intended impact</Eyebrow>
+          <p className="m-0 max-w-[900px] text-xl leading-[1.55] md:text-[26px] md:leading-[1.6]">{i.impact}</p>
+        </div>
+      </Section>
     </>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getResource, resources } from "@/content/resources";
 import { site } from "@/config/site";
-import { PageHeader, Prose } from "@/components/ui";
+import { Article, ArticleHeader, DotList } from "@/components/ui";
 import ShareButtons from "@/components/ShareButtons";
 
 export function generateStaticParams() {
@@ -19,16 +19,21 @@ export default async function ResourcePage(props: PageProps<"/resources/[slug]">
   if (!r) notFound();
   return (
     <>
-      <PageHeader eyebrow={r.category} title={r.title} intro={r.summary} />
-      <Prose>
+      <ArticleHeader
+        back={{ href: "/news", label: "News & Resources" }}
+        meta={r.category}
+        title={r.title}
+        intro={r.summary}
+      />
+      <Article>
         {r.sections.map((s) => (
-          <section key={s.heading}>
-            <h2>{s.heading}</h2>
-            <ul>{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
-          </section>
+          <div key={s.heading} className="flex flex-col gap-6">
+            <h2 className="m-0 text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] md:text-4xl">{s.heading}</h2>
+            <DotList items={s.points} />
+          </div>
         ))}
-        <div className="mt-8"><ShareButtons url={`${site.url}/resources/${r.slug}`} title={r.title} /></div>
-      </Prose>
+        <ShareButtons url={`${site.url}/resources/${r.slug}`} title={r.title} />
+      </Article>
     </>
   );
 }

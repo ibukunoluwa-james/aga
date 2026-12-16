@@ -4,10 +4,10 @@ import SiteMenu from "./SiteMenu";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-hair bg-white">
+    <header className="sticky top-0 z-30 border-b border-hair bg-page">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-gold focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2"
       >
         Skip to content
       </a>

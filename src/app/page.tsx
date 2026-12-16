@@ -5,16 +5,10 @@ import { news } from "@/content/posts";
 import { resources } from "@/content/resources";
 import { formatDate, PhotoSlot, Wrap } from "@/components/ui";
 import WhatsAppCta from "@/components/WhatsAppCta";
+import HowItHelps from "@/components/HowItHelps";
 import QrCode from "@/components/QrCode";
 
 const h2 = "m-0 font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[40px]";
-
-const help = [
-  ["Access", "Opening doors to opportunities that are hard to find or reach."],
-  ["Information", "Clear, trusted guidance on what exists and how to apply."],
-  ["Exposure", "Connecting young people to networks, mentors and ideas."],
-  ["Guidance", "Support to turn potential into a plan and a next step."],
-];
 
 // Only confirmed initiatives are listed (currently the Opportunity Desk).
 const initiativeCards: { name: string; line: string; href: string }[] = initiatives.map((i) => ({
@@ -67,23 +61,8 @@ export default function Home() {
         </Wrap>
       </section>
 
-      {/* How AGA helps */}
-      <section className="bg-soft">
-        <Wrap className="flex flex-col gap-7 py-12 md:gap-14 md:py-24">
-          <h2 className={`${h2} max-w-[640px]`}>How AGA helps</h2>
-          <div className="flex flex-col border-t border-ink md:grid md:grid-cols-4">
-            {help.map(([t, d], i) => (
-              <div
-                key={t}
-                className={`flex flex-col border-b border-hair py-5 last:border-b-0 md:gap-3 md:border-b-0 md:pb-0 md:pt-7 ${i < 3 ? "md:pr-6" : ""}`}
-              >
-                <div className="font-display text-lg font-semibold md:text-xl">{t}</div>
-                <p className="m-0 mt-2 text-[15px] leading-[1.6] text-grey md:mt-0 md:text-base">{d}</p>
-              </div>
-            ))}
-          </div>
-        </Wrap>
-      </section>
+      {/* How AGA helps: pinned dial that advances as you scroll */}
+      <HowItHelps />
 
       {/* Initiatives */}
       <section>
@@ -127,7 +106,7 @@ export default function Home() {
             <div
               role="img"
               aria-label="QR code appears here once the channel link is set"
-              className="hidden h-[200px] w-[200px] items-center justify-center justify-self-center rounded-xl bg-white text-center text-xs uppercase tracking-[0.12em] text-grey lg:flex"
+              className="hidden h-[200px] w-[200px] items-center justify-center justify-self-center rounded-xl bg-page text-center text-xs uppercase tracking-[0.12em] text-grey lg:flex"
             >
               QR code
             </div>
@@ -154,17 +133,31 @@ export default function Home() {
         </Wrap>
       </section>
 
-      {/* Partner */}
-      <section className="bg-soft">
-        <Wrap className="grid gap-5 py-12 md:gap-12 md:py-24 lg:grid-cols-2 lg:items-center">
-          <h2 className={h2}>Partner with us</h2>
-          <div className="flex flex-col gap-5 md:gap-6">
-            <p className="m-0 text-base leading-[1.6] text-grey md:text-lg">
-              We work with institutions, funders and organisations that want to widen access to opportunity for young Africans.
-            </p>
-            <Link href="/partnerships" className="flex h-[52px] items-center justify-center rounded-full bg-ink px-6 text-[15px] font-semibold text-white md:self-start">
+      {/* Partner: full clay block with an oversized headline */}
+      <section className="bg-accent text-white">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-[72px] md:gap-8 md:px-20 md:py-32">
+          <span className="text-xs font-semibold uppercase tracking-[0.1em] opacity-85 md:text-[13px]">Partnerships</span>
+          <h2 className="m-0 max-w-[900px] whitespace-nowrap font-display text-[42px] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-[72px] lg:text-[112px] lg:leading-none">
+            Partner with us
+          </h2>
+          <p className="m-0 max-w-[620px] text-[17px] leading-[1.55] md:text-[22px]">
+            We work with institutions, funders and organisations that want to widen access to opportunity for young Africans.
+          </p>
+          <div className="flex">
+            <Link href="/partnerships" className="flex h-[52px] items-center rounded-full bg-ink px-6 text-[15px] font-semibold text-white md:h-14 md:px-[30px] md:text-base">
               Explore partnerships →
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section>
+        <Wrap className="grid items-center gap-8 py-12 md:grid-cols-[repeat(auto-fit,minmax(280px,1fr))] md:gap-12 md:py-24">
+          <h2 className={h2}>Contact</h2>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/contact" className="flex h-[52px] items-center rounded-full bg-ink px-6 text-[15px] font-semibold text-page">Get in touch</Link>
+            <WhatsAppCta location="home-contact" variant="outline" label="Join our WhatsApp channel" />
           </div>
         </Wrap>
       </section>
