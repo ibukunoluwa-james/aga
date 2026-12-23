@@ -206,8 +206,10 @@
 .loader-mark {
   animation: loader-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+/* "backwards", not "both": holding the end state would leave a transform on this wrapper, and any
+   transform turns it into the frame for position: fixed, so the menu would open off-screen once scrolled. */
 .page-settle {
-  animation: page-settle 0.8s cubic-bezier(0.65, 0, 0.35, 1) 2.5s both;
+  animation: page-settle 0.8s cubic-bezier(0.65, 0, 0.35, 1) 2.5s backwards;
 }
 
 /* Page transition (TransitionNav board): the whole page, navbar included, lifts by a third of
