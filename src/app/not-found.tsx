@@ -1,11 +1,19 @@
-import Link from "next/link";
-import { PageHeader, Section } from "@/components/ui";
+import type { Metadata } from "next";
+import StatusPage from "@/components/StatusPage";
+import { ButtonLink } from "@/components/ui";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <>
-      <PageHeader title="Page not found" intro="The page you are looking for does not exist or has moved." />
-      <Section><Link href="/" className="font-semibold text-ink underline">Back to home</Link></Section>
-    </>
+    <StatusPage
+      code="404"
+      eyebrow="Page not found"
+      title="This page has moved, or never existed."
+      intro="Check the address, or pick up from one of the pages below. Opportunities are shared first on our WhatsApp channel."
+    >
+      <ButtonLink href="/">Back to home</ButtonLink>
+      <ButtonLink href="/opportunity-desk" variant="outline">Opportunity Desk</ButtonLink>
+    </StatusPage>
   );
 }

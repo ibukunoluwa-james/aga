@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/config/site";
 
@@ -31,6 +32,8 @@ const meta =
 
 export default function SiteMenu() {
   const [open, setOpen] = useState(false);
+  const path = usePathname();
+  const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
   const openBtn = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -77,7 +80,7 @@ export default function SiteMenu() {
         aria-expanded={open}
         aria-controls="site-menu"
         aria-label="Open menu"
-        className="group/menu grid size-11 place-items-center rounded-full border border-hair bg-page transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-px hover:bg-soft active:scale-95"
+        className="site-menu-btn group/menu grid size-11 place-items-center rounded-full border border-hair bg-page transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-px hover:bg-soft active:scale-95"
       >
         <span aria-hidden="true" className="flex w-[18px] flex-col items-end gap-[5px]">
           <span className="h-[1.5px] w-full rounded-full bg-current" />
@@ -115,23 +118,27 @@ export default function SiteMenu() {
 
           <nav aria-label="Primary" className="flex-1 pb-12 pt-[clamp(1.5rem,7vh,4rem)]">
             <ol className="menu-list flex flex-col">
-              {nav.map((n, i) => (
+              {nav.map((n, i) => {
+                const current = isCurrent(n.href) || (n.href === "/news" && path.startsWith("/resources"));
+                return (
                 <li key={n.href} className="overflow-hidden">
                   <div className="menu-item" style={{ "--n": i } as React.CSSProperties}>
                     <Link
                       href={n.href}
                       tabIndex={tab}
                       onClick={() => setOpen(false)}
+                      aria-current={current ? "page" : undefined}
                       className="menu-link flex items-start gap-3 py-1 font-display text-[clamp(1.75rem,7vw,6rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em] outline-offset-4 hover:!opacity-100 sm:gap-5"
                     >
                       <Roll label={n.label} />
-                      <span aria-hidden="true" className="mt-[0.35em] font-sans text-[11px] font-normal leading-none tracking-normal text-mute tabular-nums sm:text-xs">
-                        {String(i + 1).padStart(2, "0")}
+                      <span aria-hidden="true" className={`mt-[0.35em] font-sans text-[11px] font-normal leading-none tracking-normal tabular-nums sm:text-xs ${current ? "text-accent-ink" : "text-mute"}`}>
+                        {current ? "● " : ""}{String(i + 1).padStart(2, "0")}
                       </span>
                     </Link>
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ol>
           </nav>
 

@@ -26,6 +26,26 @@ const sm = (x: number) => {
   return t * t * (3 - 2 * t);
 };
 
+/** Scroll progress p at which step i rests: the middle of its segment, where its text is fully shown. */
+const restP = (i: number) => INTRO_END + ((i + 0.5) / N) * (STEPS_END - INTRO_END);
+/** Where the card has not opened yet, then each step's resting point. */
+const SNAPS = [0, ...STEPS.map((_, i) => restP(i))];
+/** How far past a resting point (as a share of the gap) a scroll must go before it carries on to the next one. */
+const SNAP_PUSH = 0.12;
+
+const headerH = () => (window.innerWidth >= 1280 ? 72 : 64);
+
+/** Page scroll position that puts the section at progress q. */
+function scrollYFor(el: HTMLElement, q: number) {
+  const stickyH = window.innerHeight - headerH();
+  return el.getBoundingClientRect().top + window.scrollY - headerH() + q * (el.offsetHeight - stickyH);
+}
+
+function scrollToProgress(el: HTMLElement, q: number) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: Math.round(scrollYFor(el, q)), behavior: reduce ? "instant" : "smooth" });
+}
+
 /** Opacity and offset of step i's text, given dial progress pd (0..1). */
 function stepFade(i: number, p: number, pd: number) {
   const u = pd * N - i; // 0..1 inside this step's segment
@@ -41,7 +61,6 @@ function StepText({ i, p, pd, compact }: { i: number; p: number; pd: number; com
   const { opacity, y } = stepFade(i, p, pd);
   return (
     <div
-      aria-hidden={opacity < 0.5}
       className={`absolute inset-0 flex flex-col items-center text-center ${compact ? "justify-start gap-2.5" : "justify-center gap-3.5"}`}
       style={{ opacity, transform: `translateY(${rd(y)}px)` }}
     >
@@ -52,7 +71,7 @@ function StepText({ i, p, pd, compact }: { i: number; p: number; pd: number; com
   );
 }
 
-export default function HowItHelps() {
+export default function HowItHelps({ skipTo }: { skipTo?: string }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [p, setP] = useState(0);
   const [size, setSize] = useState(900); // desktop: dial box size in px
@@ -88,6 +107,103 @@ export default function HowItHelps() {
     };
   }, []);
 
+  // Gentle snap: when scrolling stops inside the dial, wait a beat, then drift to a step so it never
+  // rests between two. It leans the way you were scrolling, so a small nudge moves on a step instead
+  // of falling back. Any new scroll, tap or key press takes over at once.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let timer = 0;
+    let delay = 0;
+    let anim = 0;
+    let touching = false;
+    const stop = () => {
+      window.clearTimeout(delay);
+      if (anim) cancelAnimationFrame(anim);
+      anim = 0;
+    };
+    const glide = (to: number) => {
+      const from = window.scrollY;
+      const dist = to - from;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        window.scrollTo({ top: to, behavior: "instant" });
+        return;
+      }
+      // Longer moves take a little longer, between 650 ms and 1.1 s, easing out softly.
+      const dur = Math.min(1100, 650 + Math.abs(dist) * 0.6);
+      const t0 = performance.now();
+      const frame = (now: number) => {
+        const t = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - t, 4);
+        window.scrollTo({ top: Math.round(from + dist * e), behavior: "instant" });
+        if (t < 1) anim = requestAnimationFrame(frame);
+        else {
+          anim = 0;
+          lastY = window.scrollY;
+        }
+      };
+      anim = requestAnimationFrame(frame);
+    };
+    const settle = () => {
+      if (anim) return; // our own glide is moving the page
+      const el = sectionRef.current;
+      const y = window.scrollY;
+      const dir = Math.sign(y - lastY);
+      lastY = y;
+      if (!el || touching) return;
+      const stickyH = window.innerHeight - headerH();
+      const span = el.offsetHeight - stickyH;
+      const q = (headerH() - el.getBoundingClientRect().top) / span;
+      const last = SNAPS[SNAPS.length - 1];
+      if (q <= 0 || q >= last) return; // before the card opens, or on the last step: scroll freely
+      let k = 0;
+      while (SNAPS[k + 1] <= q) k++;
+      const frac = (q - SNAPS[k]) / (SNAPS[k + 1] - SNAPS[k]);
+      const to = dir > 0 ? (frac > SNAP_PUSH ? k + 1 : k) : dir < 0 ? (frac < 1 - SNAP_PUSH ? k : k + 1) : frac < 0.5 ? k : k + 1;
+      const target = Math.round(scrollYFor(el, SNAPS[to]));
+      if (Math.abs(target - y) < 2) return;
+      window.clearTimeout(delay);
+      delay = window.setTimeout(() => glide(target), 180);
+    };
+    const hasScrollEnd = "onscrollend" in window;
+    // Browsers without scrollend: settle once scrolling has been still for a moment.
+    const onScroll = () => {
+      if (anim) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 160);
+    };
+    const takeOver = () => stop();
+    const onTouchStart = () => {
+      touching = true;
+      stop();
+    };
+    const onTouchEnd = () => {
+      touching = false;
+      if (!hasScrollEnd) onScroll();
+    };
+    if (hasScrollEnd) window.addEventListener("scrollend", settle);
+    else window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", takeOver, { passive: true });
+    window.addEventListener("keydown", takeOver);
+    window.addEventListener("pointerdown", takeOver);
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      window.removeEventListener("scrollend", settle);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", takeOver);
+      window.removeEventListener("keydown", takeOver);
+      window.removeEventListener("pointerdown", takeOver);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.clearTimeout(timer);
+      stop();
+    };
+  }, []);
+
+  const goTo = (i: number) => {
+    if (sectionRef.current) scrollToProgress(sectionRef.current, restP(i));
+  };
+
   const pd = cl((p - INTRO_END) / (STEPS_END - INTRO_END));
   const idx = Math.min(N - 1, Math.floor(pd * N));
   const intro = sm(p / INTRO_END); // 0 -> 1 while the card opens
@@ -97,9 +213,9 @@ export default function HowItHelps() {
   const started = p >= INTRO_END;
   const angle = -Math.PI / 2 + pd * 2 * Math.PI;
 
-  // The card grows to fill the screen: desktop leaves a small margin, phones and tablets go edge to edge.
-  const inset = desk ? 80 - 56 * intro : 16 * (1 - intro);
-  const radius = desk ? 48 - 24 * intro : 28 * (1 - intro);
+  // The card grows until it fills the whole screen under the header, edge to edge, on every size.
+  const inset = (desk ? 80 : 16) * (1 - intro);
+  const radius = (desk ? 48 : 28) * (1 - intro);
   const dialScale = rd(desk ? (0.8 + 0.2 * intro) * (size / 900) : 0.86 + 0.14 * intro);
 
   const ticks = Array.from({ length: 120 }, (_, i) => {
@@ -136,14 +252,35 @@ export default function HowItHelps() {
   const counter = desk ? (started ? `${idx + 1} / ${N}` : "Scroll") : started ? `0${idx + 1} / 0${N}` : `— / 0${N}`;
 
   return (
-    <section ref={sectionRef} aria-label="How AGA helps" className="relative h-[600vh]">
+    <section ref={sectionRef} aria-labelledby="how-aga-helps" className="relative h-[600vh]">
+      {/* The dial is a visual, scroll-driven telling of this list; assistive tech reads the list instead.
+          Only the step buttons around the dial stay reachable, so keyboard users can jump between steps. */}
+      {skipTo && (
+        <a
+          href={`#${skipTo}`}
+          className="pointer-events-none absolute left-5 top-5 z-20 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-page opacity-0 focus:pointer-events-auto focus:opacity-100 lg:left-10"
+        >
+          Skip past How AGA helps
+        </a>
+      )}
+      <div className="sr-only">
+        <h2 id="how-aga-helps">How AGA helps</h2>
+        <ol>
+          {STEPS.map((s) => (
+            <li key={s.k}>
+              <strong>{s.title}.</strong> {s.text}
+            </li>
+          ))}
+        </ol>
+        <p>Our intention goes beyond sharing information. We want to help bridge the gap between individuals and the opportunities available to them.</p>
+      </div>
       <div className="sticky top-16 h-[calc(100svh-64px)] overflow-hidden xl:top-[72px] xl:h-[calc(100svh-72px)]">
         <div
           className="absolute overflow-hidden bg-soft"
           style={{ inset: `${rd(inset)}px`, borderRadius: `${rd(radius)}px` }}
         >
-          <div className="absolute left-5 top-[22px] font-display text-xs font-semibold uppercase tracking-[0.1em] text-grey lg:left-10 lg:top-9 lg:text-[13px]">How AGA helps</div>
-          <div className="absolute right-5 top-[22px] text-xs tracking-[0.1em] text-grey lg:right-10 lg:top-9 lg:text-[13px]" aria-live="polite">{counter}</div>
+          <div aria-hidden="true" className="absolute left-5 top-[22px] font-display text-xs font-semibold uppercase tracking-[0.1em] text-grey lg:left-10 lg:top-9 lg:text-[13px]">How AGA helps</div>
+          <div aria-hidden="true" className="absolute right-5 top-[22px] text-xs tracking-[0.1em] text-grey lg:right-10 lg:top-9 lg:text-[13px]">{counter}</div>
 
           {desk ? (
             <>
@@ -158,33 +295,38 @@ export default function HowItHelps() {
                   className="absolute box-border h-[18px] w-[18px] rounded-full border-2 border-ink bg-accent"
                   style={{ left: rd(450 + R * Math.cos(angle) - 9), top: rd(450 + R * Math.sin(angle) - 9), opacity: arcOpacity }}
                 />
-                {STEPS.map((s, i) => {
-                  const a = -Math.PI / 2 + (i * 2 * Math.PI) / N;
-                  const active = started && i === idx;
-                  return (
-                    <div
-                      key={s.k}
-                      className="absolute whitespace-nowrap font-display text-xs font-semibold uppercase tracking-[0.1em]"
-                      style={{
-                        left: rd(450 + 404 * Math.cos(a)),
-                        top: rd(450 + 404 * Math.sin(a)),
-                        transform: "translate(-50%,-50%)",
-                        color: active ? "#151412" : "#66625C",
-                        boxShadow: active ? "inset 0 -.2em 0 #C4472D" : "none",
-                      }}
-                    >
-                      {s.k}
-                    </div>
-                  );
-                })}
-                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[420px]" style={{ margin: "-150px 0 0 -210px" }}>
+                {/* Each label is a button that jumps straight to its step. */}
+                <div role="group" aria-label="Jump to a step" className="pointer-events-none absolute inset-0">
+                  {STEPS.map((s, i) => {
+                    const a = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+                    const active = started && i === idx;
+                    return (
+                      <button
+                        key={s.k}
+                        type="button"
+                        onClick={() => goTo(i)}
+                        aria-label={`Step ${i + 1} of ${N}: ${s.title}`}
+                        aria-current={active ? "step" : undefined}
+                        className={`group/step pointer-events-auto absolute cursor-pointer whitespace-nowrap rounded-full px-3.5 py-4 font-display text-xs font-semibold uppercase tracking-[0.1em] transition-colors duration-200 hover:text-ink ${active ? "text-ink" : "text-mute"}`}
+                        style={{ left: rd(450 + 404 * Math.cos(a)), top: rd(450 + 404 * Math.sin(a)), transform: "translate(-50%,-50%)" }}
+                      >
+                        <span
+                          className={`transition-shadow duration-200 ${active ? "[box-shadow:inset_0_-.2em_0_var(--color-accent)]" : "group-hover/step:[box-shadow:inset_0_-.2em_0_rgb(21_20_18/0.2)]"}`}
+                        >
+                          {s.k}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[420px]" style={{ margin: "-150px 0 0 -210px" }}>
                   <div
                     className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center"
                     style={{ opacity: introO, transform: `translateY(${rd((1 - introO) * -18)}px)` }}
                   >
-                    <h2 className="m-0 font-display text-[44px] font-semibold leading-[1.08] tracking-[-0.025em]">
+                    <div className="m-0 font-display text-[44px] font-semibold leading-[1.08] tracking-[-0.025em]">
                       <span className="[box-shadow:inset_0_-.2em_0_#C4472D]">How AGA helps</span>
-                    </h2>
+                    </div>
                     <p className="m-0 text-[15px] leading-normal text-grey">Scroll to move through the process</p>
                   </div>
                   {STEPS.map((_, i) => (
@@ -193,6 +335,7 @@ export default function HowItHelps() {
                 </div>
               </div>
               <p
+                aria-hidden="true"
                 className="absolute bottom-10 right-10 m-0 hidden w-[320px] text-sm leading-[1.6] text-grey xl:block"
                 style={{ opacity: asideO }}
               >
@@ -201,7 +344,7 @@ export default function HowItHelps() {
             </>
           ) : (
             /* phones and tablets: dial with the step number inside, step text underneath */
-            <div className="absolute inset-0 flex flex-col items-center px-6 pt-16">
+            <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center px-6 pt-16">
               <div className="relative shrink-0" style={{ width: dial, height: dial, transform: `scale(${dialScale})` }}>
                 <svg width={dial} height={dial} viewBox="0 0 760 760" aria-hidden="true" className="absolute left-0 top-0">{ring}</svg>
                 <div
@@ -220,9 +363,9 @@ export default function HowItHelps() {
                     className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center"
                     style={{ opacity: introO, transform: `translateY(${rd((1 - introO) * -10)}px)` }}
                   >
-                    <h2 className="m-0 font-display font-semibold leading-[1.1] tracking-[-0.025em]" style={{ fontSize: rd(dial * 0.088) }}>
+                    <div className="m-0 font-display font-semibold leading-[1.1] tracking-[-0.025em]" style={{ fontSize: rd(dial * 0.088) }}>
                       <span className="[box-shadow:inset_0_-.2em_0_#C4472D]">How AGA helps</span>
-                    </h2>
+                    </div>
                     <p className="m-0 leading-[1.4] text-grey" style={{ fontSize: Math.max(12, rd(dial * 0.038)) }}>Scroll to move through the process</p>
                   </div>
                   {STEPS.map((_, i) => {

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter, Sora } from "next/font/google";
 import "./globals.css";
@@ -22,6 +22,12 @@ export const metadata: Metadata = {
     description: site.description,
   },
   twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f7f6f3",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -33,10 +39,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     alternateName: site.shortName,
     url: site.url,
     description: site.description,
+    logo: `${site.url}/apple-icon`,
     sameAs: Object.values(site.social).filter(Boolean),
   };
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${sora.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
         <Loader />
         <div className="page-settle flex flex-1 flex-col">
@@ -48,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </PageTransition>
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }} />
         {plausible && (
           <Script defer data-domain={plausible} src="https://plausible.io/js/script.tagged-events.js" strategy="afterInteractive" />
         )}

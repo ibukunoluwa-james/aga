@@ -9,7 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...fixed,
     ...initiatives.map((i) => `/initiatives/${i.slug}`),
-    ...news.map((p) => `/news/${p.slug}`),
     ...resources.map((r) => `/resources/${r.slug}`),
-  ].map((path) => ({ url: `${site.url}${path}` }));
+  ]
+    .map((path): MetadataRoute.Sitemap[number] => ({ url: `${site.url}${path}`, changeFrequency: "monthly" }))
+    .concat(news.map((p) => ({ url: `${site.url}/news/${p.slug}`, lastModified: p.date, changeFrequency: "yearly" })));
 }
