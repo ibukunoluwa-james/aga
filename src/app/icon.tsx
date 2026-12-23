@@ -7,7 +7,7 @@ export const contentType = "image/png";
 // Loaded at module level, as the docs do, so the image stays static (built once, then cached).
 const fonts = await soraFonts();
 
-/** Tab icon. Tabs draw it at 16px, where three letters blur, so it carries the single "A". */
+/** Tab icon. Tabs draw it at 16px, where three letters blur, so it carries the single "A": white on ink with a clay bar, like the Apple icon. */
 export default function Icon() {
   return new ImageResponse(
     (
@@ -19,7 +19,7 @@ export default function Icon() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: brand.accent,
+          background: brand.ink,
           color: brand.page,
           borderRadius: 14,
           fontFamily: "Sora",
@@ -29,7 +29,7 @@ export default function Icon() {
         }}
       >
         <div style={{ display: "flex", marginTop: -4 }}>A</div>
-        <div style={{ width: 30, height: 5, borderRadius: 3, background: brand.page, marginTop: 3 }} />
+        <div style={{ width: 30, height: 5, borderRadius: 3, background: brand.accent, marginTop: 3 }} />
       </div>
     ),
     { ...size, fonts },

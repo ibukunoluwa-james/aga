@@ -54,12 +54,14 @@ export function ButtonLink({
   );
 }
 
-/** Underlined text link ("Read our story →"); the underline thickens to clay on hover. */
-export function TextLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+/** Underlined text link ("Read our story →"); the underline turns clay on hover. On ink, use tone="dark".
+ *  An invisible margin around it gives a tap area of about 44px without moving the underline. */
+export function TextLink({ href, children, className = "", tone = "light" }: { href: string; children: ReactNode; className?: string; tone?: "light" | "dark" }) {
+  const hover = tone === "dark" ? "hover:border-clay-soft hover:text-clay-soft" : "hover:border-accent hover:text-accent-ink";
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-1.5 self-start border-b border-current pb-0.5 text-[15px] font-semibold transition-colors duration-200 hover:border-accent hover:text-accent-ink ${className}`}
+      className={`group relative inline-flex items-center gap-1.5 self-start border-b border-current pb-0.5 text-[15px] font-semibold transition-colors duration-200 after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] ${hover} ${className}`}
     >
       {children}
       <Arrow />

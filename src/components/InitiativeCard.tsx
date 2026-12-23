@@ -3,11 +3,11 @@ import type { Initiative } from "@/content/initiatives";
 import { Arrow } from "@/components/ui";
 
 /** One initiative, shown wide: what it is on the left, what it does on the right. */
-function Feature({ i, n }: { i: Initiative; n: number }) {
+function Feature({ i, n, surface }: { i: Initiative; n: number; surface: string }) {
   return (
     <Link
       href={`/initiatives/${i.slug}`}
-      className="reveal group grid overflow-hidden rounded-2xl bg-ink text-white transition-colors duration-300 hover:bg-ink-soft lg:grid-cols-[1.15fr_1fr]"
+      className={`reveal group grid overflow-hidden rounded-2xl text-white transition-colors duration-300 lg:grid-cols-[1.15fr_1fr] ${surface}`}
     >
       <div className="flex flex-col justify-between gap-10 p-7 md:p-10 lg:min-h-[380px] lg:p-12">
         <span className="text-xs font-semibold uppercase tracking-[0.12em] text-warm">Initiative {String(n).padStart(2, "0")}</span>
@@ -34,11 +34,11 @@ function Feature({ i, n }: { i: Initiative; n: number }) {
   );
 }
 
-function Card({ i, n }: { i: Initiative; n: number }) {
+function Card({ i, n, surface }: { i: Initiative; n: number; surface: string }) {
   return (
     <Link
       href={`/initiatives/${i.slug}`}
-      className="reveal group box-border flex min-h-[300px] flex-col justify-between gap-7 rounded-2xl bg-ink p-7 text-white transition-colors duration-300 hover:bg-ink-soft md:min-h-[340px] md:p-9"
+      className={`reveal group box-border flex min-h-[300px] flex-col justify-between gap-7 rounded-2xl p-7 text-white transition-colors duration-300 md:min-h-[340px] md:p-9 ${surface}`}
       style={{ "--i": n - 1 } as React.CSSProperties}
     >
       <span className="text-xs font-semibold uppercase tracking-[0.12em] text-warm">Initiative {String(n).padStart(2, "0")}</span>
@@ -53,13 +53,17 @@ function Card({ i, n }: { i: Initiative; n: number }) {
   );
 }
 
-/** Initiatives list: a single initiative gets the wide feature layout instead of a lonely card in a grid. */
-export default function Initiatives({ items }: { items: Initiative[] }) {
-  if (items.length === 1) return <Feature i={items[0]} n={1} />;
+/**
+ * Initiatives list: a single initiative gets the wide feature layout instead of a lonely card in a grid.
+ * `start` numbers the cards from a later initiative; `raised` lifts the cards when the list sits on ink.
+ */
+export default function Initiatives({ items, start = 1, raised = false }: { items: Initiative[]; start?: number; raised?: boolean }) {
+  const surface = raised ? "bg-ink-soft hover:bg-footline" : "bg-ink hover:bg-ink-soft";
+  if (items.length === 1) return <Feature i={items[0]} n={start} surface={surface} />;
   return (
     <div className="grid gap-6 md:grid-cols-2">
       {items.map((i, k) => (
-        <Card key={i.slug} i={i} n={k + 1} />
+        <Card key={i.slug} i={i} n={start + k} surface={surface} />
       ))}
     </div>
   );

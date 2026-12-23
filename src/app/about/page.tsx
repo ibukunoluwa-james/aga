@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
+import { mission, vision } from "@/content/about";
 import { NumberBadge, NumberList, PageHeader, Panel, Section, Tile } from "@/components/ui";
 
 export const metadata: Metadata = pageMeta({ title: "About us", description: "Who African Genius Accelerator is, what we believe and where we focus.", path: "/about" });
@@ -37,8 +38,8 @@ export default function About() {
           African Genius Accelerator (AGA) is the parent organisation under which several initiatives and programmes operate, including the Opportunity Desk. We believe individuals have enormous potential, but not everyone has equal access to the resources, networks and opportunities needed to realise it.
         </p>
         <div className="grid gap-5 md:grid-cols-2">
-          <Panel label="Vision">A world where access, information and guidance, not circumstance, decide who reaches their potential.</Panel>
-          <Panel label="Mission">To make opportunities more visible, accessible and actionable, and to help people prepare for them.</Panel>
+          <Panel label="Vision">{vision}</Panel>
+          <Panel label="Mission">{mission}</Panel>
         </div>
       </Section>
       <Section tone="panel" title="Objectives">
