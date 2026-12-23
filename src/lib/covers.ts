@@ -12,11 +12,11 @@ export function guideCover(r: Resource): CoverSpec {
   return { tone: guideTones[i % 3], label: r.category, mark: String(i + 1).padStart(2, "0"), progress: ((i % 6) + 1) / 6 };
 }
 
-/** A news post's cover, labelled with its category and month. */
+/** A news post's cover: the category as its label, month and year as its mark ("Dec ’26"). */
 export function postCover(p: Post, tone: CoverTone = "ink"): CoverSpec {
   const d = new Date(p.date);
   const month = d.toLocaleDateString("en-GB", { month: "short" });
-  return { tone, label: `${p.category} · ${d.getFullYear()}`, mark: month, progress: (d.getMonth() + 1) / 12 };
+  return { tone, label: p.category, mark: `${month} \u2019${String(d.getFullYear()).slice(2)}`, progress: (d.getMonth() + 1) / 12 };
 }
 
 /** Rough reading time for a block of text, at about 200 words a minute. */

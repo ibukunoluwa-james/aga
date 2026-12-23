@@ -118,7 +118,7 @@ export default function Home() {
       {/* Partner: full clay block with an oversized headline */}
       <section className="bg-accent text-white">
         <div className="reveal mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-[72px] md:gap-8 md:px-20 md:py-32">
-          <span className="text-xs font-semibold uppercase tracking-[0.1em] opacity-85 md:text-[13px]">Partnerships</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.1em] md:text-[13px]">Partnerships</span>
           <h2 className="m-0 max-w-[900px] whitespace-nowrap font-display text-[42px] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-[72px] lg:text-[112px] lg:leading-none">
             Partner with us
           </h2>
@@ -133,21 +133,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Contact: closing call to action */}
-      <section>
+      {/* Contact: closing call to action, on a soft tint so clay → soft → ink reads as three steps */}
+      <section className="bg-soft">
         <Wrap className="reveal grid gap-8 py-14 md:py-24 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
           <div className="flex flex-col gap-4">
             <Eyebrow>Contact</Eyebrow>
             <h2 className={`${h2} max-w-[640px]`}>Have a question, an idea or feedback?</h2>
             <p className="m-0 max-w-[560px] text-pretty text-[17px] leading-[1.6] text-grey">
-              Write to us and the team will reply by email. For opportunities, the WhatsApp channel is the fastest place to look.
+              Write to us and the team will reply by email.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
             <Link href="/contact" className={btnClass("dark")}>
               Get in touch <Arrow />
             </Link>
-            <WhatsAppCta location="home-contact" variant="outline" label="Join our WhatsApp channel" />
           </div>
         </Wrap>
       </section>

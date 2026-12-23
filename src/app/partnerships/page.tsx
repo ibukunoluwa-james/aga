@@ -9,25 +9,27 @@ const partners = ["Institutions", "Organisations", "Foundations", "Sponsors", "D
 
 export default function Partnerships() {
   return (
-    <>
+    <div data-page-tone="clay" className="bg-accent text-white">
       <PageHeader
+        tone="clay"
         eyebrow="Partnerships"
         title="Work with us to widen access"
         intro="We collaborate with institutions, organisations, foundations, sponsors and development partners."
       />
-      <Section tone="panel">
+      <Section tone="clay" flush>
         <FormLayout
           aside={
             <>
-              <AsideBlock label="Who we work with">
+              <AsideBlock tone="clay" label="Who we work with">
                 <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                   {partners.map((p) => (
-                    <li key={p} className="rounded-full border border-ink/15 bg-white px-4 py-2 text-[15px] font-semibold">{p}</li>
+                    <li key={p} className="rounded-full border border-white/50 px-4 py-2 text-[15px] font-semibold">{p}</li>
                   ))}
                 </ul>
               </AsideBlock>
-              <AsideBlock label="What to include">
+              <AsideBlock tone="clay" label="What to include">
                 <DotList
+                  tone="clay"
                   items={[
                     "Your organisation and your role in it",
                     "What you have in mind, in a few lines",
@@ -35,8 +37,8 @@ export default function Partnerships() {
                   ]}
                 />
               </AsideBlock>
-              <AsideBlock label="What happens next">
-                <p className="m-0 max-w-[440px] text-pretty text-base leading-[1.6] text-grey">
+              <AsideBlock tone="clay" label="What happens next">
+                <p className="m-0 max-w-[440px] text-pretty text-base leading-[1.6]">
                   Your message goes to the AGA team, and we reply by email to the address you give us.
                 </p>
               </AsideBlock>
@@ -51,6 +53,6 @@ export default function Partnerships() {
           </FormCard>
         </FormLayout>
       </Section>
-    </>
+    </div>
   );
 }

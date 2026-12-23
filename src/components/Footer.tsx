@@ -21,8 +21,8 @@ export default function Footer() {
             <p className="m-0 text-[15px] leading-[1.6] text-warm">Subscribe to the newsletter, or follow the channel on WhatsApp.</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link href="/newsletter" className={btnClass("primary")}>Subscribe</Link>
-            <WhatsAppCta location="footer-band" variant="outline-light" label="Join on WhatsApp" />
+            <WhatsAppCta location="footer-band" variant="solid" label="Join on WhatsApp" />
+            <Link href="/newsletter" className={btnClass("outline-light")}>Subscribe</Link>
           </div>
         </div>
 

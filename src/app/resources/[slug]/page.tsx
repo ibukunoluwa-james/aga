@@ -47,7 +47,7 @@ export default async function Guide({ params }: PageProps<"/resources/[slug]">) 
                   {r.sections.map((s, k) => (
                     <li key={s.heading}>
                       <a href={`#${anchor(s.heading)}`} className="flex gap-2.5 text-[15px] leading-[1.45] text-grey transition-colors hover:text-ink">
-                        <span className="tabular-nums text-stone">{String(k + 1).padStart(2, "0")}</span>
+                        <span className="tabular-nums text-mute">{String(k + 1).padStart(2, "0")}</span>
                         {s.heading}
                       </a>
                     </li>

@@ -73,20 +73,24 @@ export function PageHeader({
   intro,
   eyebrow,
   children,
+  tone = "page",
 }: {
   title: string;
   intro?: string;
   eyebrow?: string;
   children?: ReactNode;
+  /** "clay" paints the header in the accent, as the Partnerships page does. */
+  tone?: "page" | "clay";
 }) {
+  const clay = tone === "clay";
   return (
-    <section className="relative overflow-hidden">
-      <DialMark progress={progressFor(title)} />
+    <section className={`relative overflow-hidden ${clay ? "bg-accent text-white" : ""}`}>
+      <DialMark progress={progressFor(title)} tone={tone} />
       <Wrap className="relative flex flex-col gap-5 py-14 md:gap-6 md:py-28">
-        {eyebrow && <Eyebrow className="hero-rise">{eyebrow}</Eyebrow>}
+        {eyebrow && <Eyebrow className={`hero-rise ${clay ? "!text-white" : ""}`}>{eyebrow}</Eyebrow>}
         <h1 className="m-0 max-w-[820px] text-balance text-[36px] font-semibold leading-[1.06] tracking-[-0.03em] md:text-[64px]">{title}</h1>
         {intro && (
-          <p style={{ "--d": "0.12s" } as React.CSSProperties} className="hero-rise m-0 max-w-[640px] text-pretty text-[17px] leading-[1.6] text-grey md:text-xl">
+          <p style={{ "--d": "0.12s" } as React.CSSProperties} className={`hero-rise m-0 max-w-[640px] text-pretty text-[17px] leading-[1.6] md:text-xl ${clay ? "text-white" : "text-grey"}`}>
             {intro}
           </p>
         )}
@@ -131,8 +135,8 @@ export function ArticleHeader({
   );
 }
 
-type Tone = "page" | "panel" | "dark";
-const tones: Record<Tone, string> = { page: "", panel: "bg-soft", dark: "bg-ink text-white" };
+type Tone = "page" | "panel" | "dark" | "clay";
+const tones: Record<Tone, string> = { page: "", panel: "bg-soft", dark: "bg-ink text-white", clay: "bg-accent text-white" };
 
 export function Section({
   children,
@@ -200,12 +204,14 @@ export function NumberList({ items }: { items: ReactNode[] }) {
 }
 
 /** Bulleted list with a clay dot and hairlines between rows. */
-export function DotList({ items }: { items: string[] }) {
+export function DotList({ items, tone = "page" }: { items: string[]; tone?: "page" | "clay" }) {
+  const clay = tone === "clay";
+  const rule = clay ? "border-white/35" : "border-hair";
   return (
-    <ul className="m-0 max-w-[760px] list-none border-b border-hair p-0">
+    <ul className={`m-0 max-w-[760px] list-none border-b p-0 ${rule}`}>
       {items.map((t) => (
-        <li key={t} className="flex items-start gap-3.5 border-t border-hair py-3">
-          <span aria-hidden="true" className="mt-2.5 size-2 flex-none rounded-full bg-accent" />
+        <li key={t} className={`flex items-start gap-3.5 border-t py-3 ${rule}`}>
+          <span aria-hidden="true" className={`mt-2.5 size-2 flex-none rounded-full ${clay ? "bg-ink" : "bg-accent"}`} />
           <span className="text-base leading-[1.55] md:text-[17px]">{t}</span>
         </li>
       ))}
@@ -246,10 +252,10 @@ export function FormLayout({ aside, children }: { aside: ReactNode; children: Re
 }
 
 /** A labelled block in a form page's aside. */
-export function AsideBlock({ label, children }: { label: string; children: ReactNode }) {
+export function AsideBlock({ label, children, tone = "page" }: { label: string; children: ReactNode; tone?: "page" | "clay" }) {
   return (
     <div className="flex flex-col gap-3.5">
-      <Eyebrow>{label}</Eyebrow>
+      <Eyebrow className={tone === "clay" ? "!text-white" : ""}>{label}</Eyebrow>
       {children}
     </div>
   );

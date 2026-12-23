@@ -19,7 +19,7 @@ const styles: Record<Variant, string> = {
   "outline-light": btnClass("outline-light"),
   plain: "",
   header:
-    "group/btn box-border flex items-center justify-center rounded-full font-display h-11 border border-ink px-[14px] text-[13px] font-medium transition-[background-color,color,scale] duration-200 hover:bg-ink hover:text-page active:scale-[0.97] md:px-[18px] md:text-sm md:font-semibold",
+    "site-pill group/btn box-border flex items-center justify-center rounded-full font-display h-11 border border-ink px-[14px] text-[13px] font-medium transition-[background-color,color,scale] duration-200 hover:bg-ink hover:text-page active:scale-[0.97] md:px-[18px] md:text-sm md:font-semibold",
 };
 
 /**

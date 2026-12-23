@@ -15,7 +15,7 @@ function Dial({ progress, colors, ticks = 60, stroke = 1 }: { progress: number; 
   const end = -Math.PI / 2 + progress * 2 * Math.PI;
   return (
     <svg viewBox="0 0 400 400" className="block size-full overflow-visible" aria-hidden="true" focusable="false">
-      <circle cx={C} cy={C} r={R} fill="none" stroke={colors.ring} strokeWidth={2 * stroke} />
+      <circle cx={C} cy={C} r={R} fill="none" style={{ stroke: colors.ring }} strokeWidth={2 * stroke} />
       {Array.from({ length: ticks }, (_, i) => {
         const a = -Math.PI / 2 + (i / ticks) * 2 * Math.PI;
         const major = i % (ticks / 6) === 0;
@@ -28,7 +28,7 @@ function Dial({ progress, colors, ticks = 60, stroke = 1 }: { progress: number; 
             y1={rd(C + r1 * Math.sin(a))}
             x2={rd(C + r2 * Math.cos(a))}
             y2={rd(C + r2 * Math.sin(a))}
-            stroke={i / ticks <= progress ? colors.lit : colors.tick}
+            style={{ stroke: i / ticks <= progress ? colors.lit : colors.tick }}
             strokeWidth={(major ? 3 : 2) * stroke}
             strokeLinecap="round"
           />
@@ -39,13 +39,13 @@ function Dial({ progress, colors, ticks = 60, stroke = 1 }: { progress: number; 
         cy={C}
         r={R}
         fill="none"
-        stroke={colors.arc}
+        style={{ stroke: colors.arc }}
         strokeWidth={7 * stroke}
         strokeLinecap="round"
         strokeDasharray={`${rd(progress * circ)} ${rd(circ)}`}
         transform={`rotate(-90 ${C} ${C})`}
       />
-      <circle cx={rd(C + R * Math.cos(end))} cy={rd(C + R * Math.sin(end))} r={11 * stroke} fill={colors.arc} stroke={colors.knob} strokeWidth={4 * stroke} />
+      <circle cx={rd(C + R * Math.cos(end))} cy={rd(C + R * Math.sin(end))} r={11 * stroke} style={{ fill: colors.arc, stroke: colors.knob }} strokeWidth={4 * stroke} />
     </svg>
   );
 }
@@ -57,19 +57,19 @@ const coverTones: Record<CoverTone, { box: string; label: string; mark: string; 
     box: "bg-ink",
     label: "text-warm",
     mark: "text-page",
-    ring: { ring: "#3A3733", tick: "#4A4641", lit: "#F7F6F3", arc: "#C4472D", knob: "#151412" },
+    ring: { ring: "var(--color-footline)", tick: "var(--color-grey)", lit: "var(--color-page)", arc: "var(--color-page)", knob: "var(--color-ink)" },
   },
   soft: {
     box: "bg-soft",
     label: "text-grey",
     mark: "text-ink",
-    ring: { ring: "#D9D6CF", tick: "#CFCBC3", lit: "#151412", arc: "#C4472D", knob: "#EBE9E4" },
+    ring: { ring: "var(--color-warm)", tick: "var(--color-warm)", lit: "var(--color-ink)", arc: "var(--color-ink)", knob: "var(--color-soft)" },
   },
   clay: {
     box: "bg-accent",
-    label: "text-white/85",
+    label: "text-white",
     mark: "text-white",
-    ring: { ring: "rgba(255,255,255,0.3)", tick: "rgba(255,255,255,0.32)", lit: "#FFFFFF", arc: "#151412", knob: "#C4472D" },
+    ring: { ring: "rgb(255 255 255 / 0.3)", tick: "rgb(255 255 255 / 0.32)", lit: "white", arc: "var(--color-ink)", knob: "var(--color-accent)" },
   },
 };
 
@@ -105,11 +105,16 @@ export function Cover({
 }
 
 /** Quiet dial for the right side of page headers (large screens only). */
-export function DialMark({ progress = 1 / 6 }: { progress?: number }) {
+const markTones = {
+  page: { ring: "var(--color-hair)", tick: "var(--color-hair)", lit: "var(--color-warm)", arc: "var(--color-clay-soft)", knob: "var(--color-page)" },
+  clay: { ring: "rgb(255 255 255 / 0.22)", tick: "rgb(255 255 255 / 0.22)", lit: "rgb(255 255 255 / 0.5)", arc: "var(--color-ink)", knob: "var(--color-accent)" },
+};
+
+export function DialMark({ progress = 1 / 6, tone = "page" }: { progress?: number; tone?: keyof typeof markTones }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute right-[-3%] top-1/2 hidden aspect-square h-[min(460px,84%)] -translate-y-1/2 xl:block">
       <div className="dial-drift size-full">
-        <Dial progress={progress} stroke={0.55} colors={{ ring: "#E4E1DA", tick: "#E4E1DA", lit: "#C2BEB6", arc: "#E58A73", knob: "#F7F6F3" }} />
+        <Dial progress={progress} stroke={0.55} colors={markTones[tone]} />
       </div>
     </div>
   );
@@ -140,7 +145,7 @@ export function PostPreview() {
               <span aria-hidden="true" className="h-2.5 rounded-full bg-footline" style={{ width }} />
             </div>
           ))}
-          <span className="mt-1 inline-flex h-10 items-center gap-2 self-start rounded-full bg-accent px-4 text-[13px] font-semibold text-white">
+          <span className="mt-1 inline-flex h-10 items-center gap-2 self-start rounded-full border border-dashed border-stone px-4 text-[13px] font-semibold text-warm">
             Apply on the official page <span aria-hidden="true">→</span>
           </span>
         </div>

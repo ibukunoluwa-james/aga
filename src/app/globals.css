@@ -263,3 +263,30 @@
 .dial-drift {
   animation: dial-drift 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
+
+/* Partnerships is the clay page (data-page-tone="clay"): the header bar turns clay
+   with it, and focus rings switch to ink so they still show against the accent. */
+html:has([data-page-tone="clay"]) {
+  .site-header {
+    background-color: var(--color-accent);
+    border-color: rgb(255 255 255 / 0.35);
+  }
+  .site-logo,
+  .site-tagline {
+    color: #fff;
+  }
+  .site-pill,
+  .site-menu-btn {
+    border-color: #fff;
+    background-color: transparent;
+    color: #fff;
+  }
+  .site-pill:hover,
+  .site-menu-btn:hover {
+    background-color: #fff;
+    color: var(--color-accent-ink);
+  }
+  :focus-visible {
+    outline-color: var(--color-ink);
+  }
+}

@@ -38,7 +38,7 @@ export default async function InitiativeBody({ params }: PageProps<"/initiatives
       </Section>
       <Section flush>
         <div className="box-border flex flex-col gap-3 rounded-2xl bg-accent p-7 text-white md:p-12">
-          <Eyebrow className="!text-white/85">Intended impact</Eyebrow>
+          <Eyebrow className="!text-white">Intended impact</Eyebrow>
           <p className="m-0 max-w-[900px] text-pretty text-xl leading-[1.55] md:text-[26px] md:leading-[1.5]">{i.impact}</p>
           {i.href && (
             <div className="pt-4">
