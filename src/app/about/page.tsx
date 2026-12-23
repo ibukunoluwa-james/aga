@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { NumberBadge, NumberList, PageHeader, Panel, Section, Tile } from "@/components/ui";
 
-export const metadata: Metadata = {
-  title: "About us",
-  description: "Who African Genius Accelerator is, what we believe and where we focus.",
-};
+export const metadata: Metadata = pageMeta({ title: "About us", description: "Who African Genius Accelerator is, what we believe and where we focus.", path: "/about" });
 
 // Draft copy derived from the website brief. AGA should review and edit.
 const values = [

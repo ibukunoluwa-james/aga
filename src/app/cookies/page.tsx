@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { Note, PageHeader, Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Cookie notice" };
+export const metadata: Metadata = pageMeta({ title: "Cookie notice", description: "How the AGA website uses cookies.", path: "/cookies" });
 
 export default function Page() {
   return (

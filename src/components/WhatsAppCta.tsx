@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { site } from "@/config/site";
+import { Arrow, btnClass } from "@/components/ui";
 
 declare global {
   interface Window {
@@ -9,19 +10,22 @@ declare global {
   }
 }
 
-type Variant = "solid" | "outline" | "light" | "outline-light" | "header";
+type Variant = "solid" | "outline" | "light" | "outline-light" | "header" | "plain";
 
 const styles: Record<Variant, string> = {
-  solid: "h-[52px] gap-[10px] bg-accent px-6 text-[15px] font-semibold text-white",
-  outline: "h-[52px] border border-ink px-6 text-[15px] font-semibold",
-  light: "h-[52px] bg-accent px-6 text-[15px] font-semibold text-white",
-  "outline-light": "h-[52px] border border-white px-6 text-[15px] font-semibold",
-  header: "font-display h-11 border border-ink px-[14px] text-[13px] font-medium md:px-[18px] md:text-sm md:font-semibold",
+  solid: btnClass("primary"),
+  light: btnClass("primary"),
+  outline: btnClass("outline"),
+  "outline-light": btnClass("outline-light"),
+  plain: "",
+  header:
+    "group/btn box-border flex items-center justify-center rounded-full font-display h-11 border border-ink px-[14px] text-[13px] font-medium transition-[background-color,color,scale] duration-200 hover:bg-ink hover:text-page active:scale-[0.97] md:px-[18px] md:text-sm md:font-semibold",
 };
 
 /**
  * Spec F22/F24: join button that fires an analytics event on every click.
- * Until the channel link is set it points at /opportunity-desk instead of being a dead link.
+ * Until the channel link is set it points at the "How to join" section of the
+ * Opportunity Desk page instead of being a dead link.
  */
 export default function WhatsAppCta({
   location,
@@ -36,15 +40,15 @@ export default function WhatsAppCta({
   arrow?: boolean;
   className?: string;
 }) {
-  const cls = `flex items-center justify-center rounded-full box-border ${styles[variant]} ${className}`;
+  const cls = `${styles[variant]} ${className}`;
   const content = (
     <>
       {label}
-      {arrow && <span aria-hidden="true">→</span>}
+      {arrow && <Arrow />}
     </>
   );
   if (!site.whatsappChannelUrl) {
-    return <Link href="/opportunity-desk" className={cls}>{content}</Link>;
+    return <Link href="/opportunity-desk#join" className={cls}>{content}</Link>;
   }
   return (
     <a
@@ -55,6 +59,7 @@ export default function WhatsAppCta({
       className={cls}
     >
       {content}
+      <span className="sr-only"> (opens WhatsApp in a new tab)</span>
     </a>
   );
 }

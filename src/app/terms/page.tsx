@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { Note, PageHeader, Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Terms of use" };
+export const metadata: Metadata = pageMeta({ title: "Terms of use", description: "The terms that apply when you use the AGA website.", path: "/terms" });
 
 export default function Page() {
   return (

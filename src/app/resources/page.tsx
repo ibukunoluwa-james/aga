@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { pageMeta } from "@/lib/meta";
 import { resources } from "@/content/resources";
-import { PageHeader, PhotoSlot, Section } from "@/components/ui";
+import { guideCover } from "@/lib/covers";
+import { ArticleCard, PageHeader, Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Resources", description: "Application guides and educational resources." };
+export const metadata: Metadata = pageMeta({ title: "Resources", description: "Application guides and educational resources.", path: "/resources" });
 
 export default function Resources() {
   return (
     <>
-      <PageHeader eyebrow="Resources" title="Guides to help you apply with confidence" />
+      <PageHeader
+        eyebrow="Resources"
+        title="Guides to help you apply with confidence"
+        intro="Short, practical checklists for finding, checking and applying to opportunities."
+      />
       <Section flush>
-        <div className="grid gap-6 md:grid-cols-3">
-          {resources.map((r) => (
-            <Link key={r.slug} href={`/resources/${r.slug}`} className="flex flex-col gap-3.5">
-              <PhotoSlot tone="light" label="Image" className="aspect-[4/3] w-full !rounded-[14px]" />
-              <span className="text-xs font-bold uppercase tracking-[0.08em] text-accent-ink">{r.category}</span>
-              <span className="font-display text-xl font-semibold leading-[1.3]">{r.title}</span>
-              <span className="text-[15px] leading-[1.55] text-grey">{r.summary}</span>
-            </Link>
+        <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+          {resources.map((r, i) => (
+            <ArticleCard key={r.slug} href={`/resources/${r.slug}`} cover={guideCover(r)} kicker={r.category} title={r.title} text={r.summary} index={i % 3} />
           ))}
         </div>
       </Section>

@@ -41,7 +41,6 @@ function StepText({ i, p, pd, compact }: { i: number; p: number; pd: number; com
   const { opacity, y } = stepFade(i, p, pd);
   return (
     <div
-      aria-hidden={opacity < 0.5}
       className={`absolute inset-0 flex flex-col items-center text-center ${compact ? "justify-start gap-2.5" : "justify-center gap-3.5"}`}
       style={{ opacity, transform: `translateY(${rd(y)}px)` }}
     >
@@ -52,7 +51,7 @@ function StepText({ i, p, pd, compact }: { i: number; p: number; pd: number; com
   );
 }
 
-export default function HowItHelps() {
+export default function HowItHelps({ skipTo }: { skipTo?: string }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [p, setP] = useState(0);
   const [size, setSize] = useState(900); // desktop: dial box size in px
@@ -136,14 +135,34 @@ export default function HowItHelps() {
   const counter = desk ? (started ? `${idx + 1} / ${N}` : "Scroll") : started ? `0${idx + 1} / 0${N}` : `— / 0${N}`;
 
   return (
-    <section ref={sectionRef} aria-label="How AGA helps" className="relative h-[600vh]">
-      <div className="sticky top-16 h-[calc(100svh-64px)] overflow-hidden xl:top-[72px] xl:h-[calc(100svh-72px)]">
+    <section ref={sectionRef} aria-labelledby="how-aga-helps" className="relative h-[600vh]">
+      {/* The dial is a visual, scroll-driven telling of this list; assistive tech reads the list instead. */}
+      {skipTo && (
+        <a
+          href={`#${skipTo}`}
+          className="pointer-events-none absolute left-5 top-5 z-20 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-page opacity-0 focus:pointer-events-auto focus:opacity-100 lg:left-10"
+        >
+          Skip past How AGA helps
+        </a>
+      )}
+      <div className="sr-only">
+        <h2 id="how-aga-helps">How AGA helps</h2>
+        <ol>
+          {STEPS.map((s) => (
+            <li key={s.k}>
+              <strong>{s.title}.</strong> {s.text}
+            </li>
+          ))}
+        </ol>
+        <p>Our intention goes beyond sharing information. We want to help bridge the gap between individuals and the opportunities available to them.</p>
+      </div>
+      <div aria-hidden="true" className="sticky top-16 h-[calc(100svh-64px)] overflow-hidden xl:top-[72px] xl:h-[calc(100svh-72px)]">
         <div
           className="absolute overflow-hidden bg-soft"
           style={{ inset: `${rd(inset)}px`, borderRadius: `${rd(radius)}px` }}
         >
           <div className="absolute left-5 top-[22px] font-display text-xs font-semibold uppercase tracking-[0.1em] text-grey lg:left-10 lg:top-9 lg:text-[13px]">How AGA helps</div>
-          <div className="absolute right-5 top-[22px] text-xs tracking-[0.1em] text-grey lg:right-10 lg:top-9 lg:text-[13px]" aria-live="polite">{counter}</div>
+          <div className="absolute right-5 top-[22px] text-xs tracking-[0.1em] text-grey lg:right-10 lg:top-9 lg:text-[13px]">{counter}</div>
 
           {desk ? (
             <>
@@ -182,9 +201,9 @@ export default function HowItHelps() {
                     className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center"
                     style={{ opacity: introO, transform: `translateY(${rd((1 - introO) * -18)}px)` }}
                   >
-                    <h2 className="m-0 font-display text-[44px] font-semibold leading-[1.08] tracking-[-0.025em]">
+                    <div className="m-0 font-display text-[44px] font-semibold leading-[1.08] tracking-[-0.025em]">
                       <span className="[box-shadow:inset_0_-.2em_0_#C4472D]">How AGA helps</span>
-                    </h2>
+                    </div>
                     <p className="m-0 text-[15px] leading-normal text-grey">Scroll to move through the process</p>
                   </div>
                   {STEPS.map((_, i) => (
@@ -220,9 +239,9 @@ export default function HowItHelps() {
                     className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center"
                     style={{ opacity: introO, transform: `translateY(${rd((1 - introO) * -10)}px)` }}
                   >
-                    <h2 className="m-0 font-display font-semibold leading-[1.1] tracking-[-0.025em]" style={{ fontSize: rd(dial * 0.088) }}>
+                    <div className="m-0 font-display font-semibold leading-[1.1] tracking-[-0.025em]" style={{ fontSize: rd(dial * 0.088) }}>
                       <span className="[box-shadow:inset_0_-.2em_0_#C4472D]">How AGA helps</span>
-                    </h2>
+                    </div>
                     <p className="m-0 leading-[1.4] text-grey" style={{ fontSize: Math.max(12, rd(dial * 0.038)) }}>Scroll to move through the process</p>
                   </div>
                   {STEPS.map((_, i) => {

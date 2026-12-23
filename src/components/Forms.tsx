@@ -18,16 +18,23 @@ async function post(url: string, payload: unknown): Promise<State> {
   }
 }
 
-const field = "w-full box-border h-[52px] rounded-xl border border-stone bg-white px-4 text-base text-ink placeholder:text-mute";
+const field = "w-full box-border h-[52px] rounded-xl border border-stone bg-white px-4 text-base text-ink placeholder:text-mute transition-[border-color,box-shadow] duration-200 hover:border-grey focus:border-ink user-invalid:border-accent-ink";
 const label = "flex flex-col gap-2 text-sm font-semibold";
 const button =
-  "h-14 rounded-full bg-accent px-[30px] text-base font-semibold text-white disabled:opacity-60";
+  "h-14 rounded-full bg-accent px-[30px] text-base font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-accent-ink active:scale-[0.98] disabled:cursor-wait disabled:opacity-60";
 
 function Status({ s, ok }: { s: State; ok: string }) {
   return (
     <div role="status" aria-live="polite" className="mt-3 text-sm">
-      {s.status === "done" && <p className="font-semibold ">{ok}</p>}
-      {s.status === "error" && <p className="font-semibold underline">{s.message}</p>}
+      {s.status === "done" && (
+        <p className="m-0 flex items-center gap-2 rounded-xl bg-soft px-4 py-3 font-semibold text-ink">
+          <span aria-hidden="true" className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-page">✓</span>
+          {ok}
+        </p>
+      )}
+      {s.status === "error" && (
+        <p className="m-0 rounded-xl border-l-4 border-accent bg-white px-4 py-3 font-semibold text-accent-ink">{s.message}</p>
+      )}
     </div>
   );
 }
@@ -51,22 +58,38 @@ export function ContactForm({ type }: { type: "contact" | "partnership" }) {
     if (r.status === "done") form.reset();
   }
   return (
-    <form onSubmit={onSubmit} className="relative flex w-full max-w-[640px] flex-col gap-[18px]">
+    <form onSubmit={onSubmit} aria-busy={s.status === "sending"} className="relative flex w-full max-w-[640px] flex-col gap-[18px]">
       <Honeypot />
-      <label className={label}>Name
-        <input name="name" required maxLength={120} autoComplete="name" className={field} />
-      </label>
-      <label className={label}>Email
-        <input name="email" type="email" required autoComplete="email" className={field} />
-      </label>
+      <div className="grid gap-[18px] sm:grid-cols-2">
+        <label className={label}>Name
+          <input name="name" required maxLength={120} autoComplete="name" className={field} />
+        </label>
+        <label className={label}>Email
+          <input name="email" type="email" required autoComplete="email" className={field} />
+        </label>
+      </div>
       {type === "partnership" && (
-        <label className={label}>Organisation
+        <label className={label}>
+          <span>Organisation <span className="font-normal text-grey">(optional)</span></span>
           <input name="organisation" maxLength={160} autoComplete="organization" className={field} />
         </label>
       )}
       <label className={label}>
         {type === "partnership" ? "How would you like to partner with us?" : "Message"}
-        <textarea name="message" required minLength={10} maxLength={4000} rows={6} className={`${field} h-[140px] resize-y py-3.5`} />
+        <textarea
+          name="message"
+          required
+          minLength={10}
+          maxLength={4000}
+          rows={6}
+          aria-describedby={`${type}-message-hint`}
+          className={`${field} h-[160px] resize-y py-3.5`}
+        />
+        <span id={`${type}-message-hint`} className="text-[13px] font-normal leading-normal text-grey">
+          {type === "partnership"
+            ? "A few lines is enough: who you are, what you have in mind, and any timing that matters."
+            : "At least 10 characters. We reply by email."}
+        </span>
       </label>
       <button disabled={s.status === "sending"} className={`${button} self-start`}>
         {s.status === "sending" ? "Sending…" : "Send message"}
@@ -88,7 +111,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     if (r.status === "done") form.reset();
   }
   return (
-    <form onSubmit={onSubmit} className="relative w-full max-w-[640px]">
+    <form onSubmit={onSubmit} aria-busy={s.status === "sending"} className="relative w-full max-w-[640px]">
       <Honeypot />
       <div className={compact ? "flex flex-col gap-2 sm:flex-row" : "flex flex-col gap-[18px]"}>
         <label className={`${label} flex-1`}>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { FormCard, PageHeader, Section } from "@/components/ui";
 import { NewsletterForm } from "@/components/Forms";
 
-export const metadata: Metadata = { title: "Newsletter", description: "Subscribe to AGA updates." };
+export const metadata: Metadata = pageMeta({ title: "Newsletter", description: "Subscribe to AGA updates.", path: "/newsletter" });
 
 export default function Newsletter() {
   return (
